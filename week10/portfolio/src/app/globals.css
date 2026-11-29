@@ -45,21 +45,22 @@ a {
 }
 
 .site-shell {
-  --sky: #120d24;
-  --sky-raised: #19132d;
-  --sky-card: rgba(31, 24, 50, 0.88);
-  --sky-card-strong: #211a35;
-  --ink: #f5eedf;
-  --ink-soft: #d3c8b7;
-  --muted: #a59aae;
-  --muted-strong: #c4b8cc;
-  --line: rgba(236, 218, 196, 0.14);
-  --line-strong: rgba(242, 196, 109, 0.34);
-  --gold: #f2c46d;
-  --gold-bright: #ffdc92;
-  --coral: #ff7a6b;
-  --teal: #8ed3c3;
-  --shadow: rgba(4, 3, 12, 0.32);
+  --sky: #08130E;
+  --sky-raised: #173024;
+  --sky-card: #10231A;
+  --sky-card-strong: #173024;
+  --ink: #F0FDF4;
+  --ink-soft: #B7D3C3;
+  --muted: #B7D3C3;
+  --muted-strong: #A7F3D0;
+  --line: #2C5240;
+  --line-strong: #4F8A6C;
+  --gold: #6EE7A8;
+  --gold-bright: #A7F3D0;
+  --coral: #FCA5A5;
+  --teal: #6EE7A8;
+  --button-ink: #052E1A;
+  --shadow: rgba(0, 0, 0, 0.42);
   --display: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   position: relative;
@@ -67,8 +68,8 @@ a {
   overflow: clip;
   padding: 0 clamp(20px, 5vw, 82px);
   background:
-    radial-gradient(ellipse at 82% 13%, rgba(84, 55, 102, 0.18), transparent 34rem),
-    radial-gradient(ellipse at 5% 52%, rgba(40, 73, 91, 0.13), transparent 34rem),
+    radial-gradient(ellipse at 82% 13%, rgba(52, 211, 153, 0.08), transparent 34rem),
+    radial-gradient(ellipse at 5% 52%, rgba(110, 231, 168, 0.06), transparent 34rem),
     var(--sky);
   color: var(--ink);
   transition:
@@ -92,11 +93,19 @@ a {
   --gold-bright: #875211;
   --coral: #c94f50;
   --teal: #357f78;
+  --button-ink: #211831;
   --shadow: rgba(68, 43, 56, 0.12);
   background:
     radial-gradient(ellipse at 86% 9%, rgba(255, 177, 143, 0.36), transparent 34rem),
     radial-gradient(ellipse at 9% 54%, rgba(154, 197, 192, 0.28), transparent 35rem),
     var(--sky);
+}
+
+.site-shell[data-theme="night"] .sky-glow--one {
+  box-shadow: 0 0 260px 130px rgba(52, 211, 153, 0.08);
+}
+.site-shell[data-theme="night"] .sky-glow--two {
+  box-shadow: 0 0 240px 130px rgba(110, 231, 168, 0.06);
 }
 
 .sky-noise {
@@ -458,7 +467,7 @@ h1,
 .button--primary {
   border-color: transparent;
   background: var(--gold);
-  color: #211831;
+  color: var(--button-ink);
   font-weight: 750;
 }
 
@@ -1744,6 +1753,17 @@ h1,
     var(--sky);
 }
 
+.resume-theme-shell {
+  overflow: visible;
+  padding: 0;
+  background: transparent;
+}
+.site-shell[data-theme="night"] .resume-page {
+  background:
+    radial-gradient(ellipse at 85% 0, rgba(52, 211, 153, 0.08), transparent 34rem),
+    var(--sky);
+}
+
 .resume-toolbar {
   display: flex;
   width: min(100%, 800px);
@@ -2284,6 +2304,41 @@ h1,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Keep the portfolio's dark theme on the shared Web Programming palette. */
+.site-shell[data-theme="night"] :is(section,article,aside,nav,form,fieldset,table,pre,code,
+  [class*="card"],[class*="panel"],[class*="tile"],[class*="sheet"],[class*="modal"],[class*="box"]) {
+  border-color: #2C5240 !important;
+  background-color: #10231A !important;
+  background-image: none !important;
+}
+.site-shell[data-theme="night"] :is(input,select,textarea) {
+  border-color: #4F8A6C !important;
+  background: #0D1D15 !important;
+  color: #F0FDF4 !important;
+}
+.site-shell[data-theme="night"] :is(button,.button,.theme-toggle) {
+  border-color: #4F8A6C !important;
+  background-color: #10231A !important;
+  color: #F0FDF4 !important;
+}
+.site-shell[data-theme="night"] :is(.button--primary,[class*="primary"]) {
+  border-color: #34D399 !important;
+  background-color: #34D399 !important;
+  color: #052E1A !important;
+}
+.site-shell[data-theme="night"] :is(.button--primary,[class*="primary"]) * { color: #052E1A !important; }
+.site-shell[data-theme="night"] :is(h1,h2,h3,h4,h5,h6,a,.wordmark,.footer-mark,.eyebrow,.resume-role,.resume-contact a) {
+  color: #6EE7A8 !important;
+}
+.site-shell[data-theme="night"] :is(p,span,li,label,small,strong,em,td,th,dt,dd,summary,figcaption) {
+  color: #F0FDF4 !important;
+}
+.site-shell[data-theme="night"] :is(.muted,.ink-soft,.resume-summary,.resume-contact,.resume-project-tech,.resume-note) {
+  color: #B7D3C3 !important;
+}
+.site-shell[data-theme="night"] :is(.error,[role="alert"],[aria-invalid="true"],.invalid) { color: #FCA5A5 !important; }
+.site-shell[data-theme="night"] :is(.warning,[data-state="warning"]) { color: #FCD34D !important; }
 
 @media print {
   .site-shell,

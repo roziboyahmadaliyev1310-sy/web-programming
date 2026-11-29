@@ -1,25 +1,51 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
 
 export default function ResumePage() {
+  const [theme, setTheme] = useState<"night" | "daybreak">("night");
+
+  useEffect(() => {
+    const applySavedTheme = (value: string | null) => {
+      if (value === "light") setTheme("daybreak");
+      else if (value === "dark") setTheme("night");
+    };
+    try { applySavedTheme(localStorage.getItem("theme")); } catch { /* Keep the default theme when storage is unavailable. */ }
+    const syncTheme = (event: StorageEvent) => {
+      if (event.key === "theme") applySavedTheme(event.newValue);
+    };
+    window.addEventListener("storage", syncTheme);
+    return () => window.removeEventListener("storage", syncTheme);
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "night" ? "daybreak" : "night";
+    setTheme(nextTheme);
+    try { localStorage.setItem("theme", nextTheme === "night" ? "dark" : "light"); } catch { /* The theme still works for this page. */ }
+  };
+
   return (
-    <main className="resume-page">
-      <div className="resume-toolbar">
-        <Link className="button button--quiet" href="/">
-          ← Back to portfolio
-        </Link>
-        <button
-          className="button button--primary"
-          type="button"
-          onClick={() => window.print()}
-        >
-          Print / Save as PDF <span aria-hidden="true">↓</span>
-        </button>
-      </div>
+    <div className="site-shell resume-theme-shell" data-theme={theme}>
+      <main className="resume-page">
+        <div className="resume-toolbar">
+          <Link className="button button--quiet" href="/">
+            ← Back to portfolio
+          </Link>
+          <button className="theme-toggle" type="button" onClick={toggleTheme} aria-pressed={theme === "night"}>
+            {theme === "night" ? "Daybreak" : "Night sky"}
+          </button>
+          <button
+            className="button button--primary"
+            type="button"
+            onClick={() => window.print()}
+          >
+            Print / Save as PDF <span aria-hidden="true">↓</span>
+          </button>
+        </div>
 
       <article className="resume-sheet">
         <header>
@@ -79,7 +105,8 @@ export default function ResumePage() {
           Observatory portfolio. Certificate and contact details are not
           included unless verified.
         </p>
-      </article>
-    </main>
+        </article>
+      </main>
+    </div>
   );
 }

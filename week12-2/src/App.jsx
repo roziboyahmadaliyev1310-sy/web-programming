@@ -28,10 +28,20 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0B0B0B' : '#FFFFFF');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#08130E' : '#FFFFFF');
     try { localStorage.setItem('theme', theme); }
     catch { /* The theme still works when storage is unavailable. */ }
   }, [theme]);
+
+  useEffect(() => {
+    const syncTheme = (event) => {
+      if (event.key === 'theme' && (event.newValue === 'light' || event.newValue === 'dark')) {
+        setTheme(event.newValue);
+      }
+    };
+    window.addEventListener('storage', syncTheme);
+    return () => window.removeEventListener('storage', syncTheme);
+  }, []);
 
   return <main className="app-shell">
     <header className="site-header"><div><p className="kicker">FRIDAY · WEEK 12</p><h1>Week 12_2: React Effects &amp; useEffect (Friday)</h1><p className="lede">APIs, effects, cleanup patterns, and a quick knowledge check.</p></div><div className="header-actions"><button className="theme-toggle" type="button" aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} aria-pressed={theme === 'dark'} onClick={() => setTheme(current => current === 'light' ? 'dark' : 'light')}><span aria-hidden="true">{theme === 'light' ? '☾' : '☀'}</span></button><span className="header-mark">useEffect<span>( )</span></span></div></header>

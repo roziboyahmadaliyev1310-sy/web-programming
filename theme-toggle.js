@@ -1,7 +1,14 @@
 (() => {
   const key = 'theme';
   let saved = null;
-  try { saved = localStorage.getItem(key); } catch { /* Keep the theme usable when storage is unavailable. */ }
+  let legacy = null;
+  try {
+    saved = localStorage.getItem(key);
+    if (saved !== 'dark' && saved !== 'light') {
+      legacy = localStorage.getItem('web-programming-theme') || localStorage.getItem('week7-theme');
+    }
+  } catch { /* Keep the theme usable when storage is unavailable. */ }
+  if (saved !== 'dark' && saved !== 'light') saved = legacy;
   const initial = saved === 'dark' ? 'dark' : 'light';
   document.documentElement.dataset.theme = initial;
 
@@ -12,18 +19,28 @@
     button.className = 'global-theme-toggle';
   }
 
-  const update = (theme) => {
+  const apply = (theme, persist = false) => {
     document.documentElement.dataset.theme = theme;
     document.body?.classList.toggle('dark', theme === 'dark');
-    button.textContent = theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode';
+    button.textContent = existingToggle
+      ? (theme === 'dark' ? '☀️ Light' : '🌙 Dark')
+      : (theme === 'dark' ? '☀️ Light mode' : '🌙 Dark mode');
     button.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
     button.setAttribute('aria-pressed', String(theme === 'dark'));
-    try { localStorage.setItem(key, theme); } catch { /* The theme still works for this page. */ }
+    if (persist) {
+      try { localStorage.setItem(key, theme); } catch { /* The theme still works for this page. */ }
+    }
   };
 
-  update(initial);
+  apply(initial);
+  if (legacy && (legacy === 'dark' || legacy === 'light')) {
+    try { localStorage.setItem(key, legacy); } catch { /* Ignore unavailable storage. */ }
+  }
   button.addEventListener('click', () => {
-    update(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    apply(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
+  });
+  window.addEventListener('storage', (event) => {
+    if (event.key === key && (event.newValue === 'light' || event.newValue === 'dark')) apply(event.newValue);
   });
   if (!existingToggle) {
     if (document.body) document.body.append(button);

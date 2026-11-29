@@ -359,6 +359,25 @@ export function Portfolio() {
     [],
   );
 
+  useEffect(() => {
+    const applySavedTheme = (value: string | null) => {
+      if (value === "light") setTheme("daybreak");
+      else if (value === "dark") setTheme("night");
+    };
+    try { applySavedTheme(localStorage.getItem("theme")); } catch { /* Keep the default theme when storage is unavailable. */ }
+    const syncTheme = (event: StorageEvent) => {
+      if (event.key === "theme") applySavedTheme(event.newValue);
+    };
+    window.addEventListener("storage", syncTheme);
+    return () => window.removeEventListener("storage", syncTheme);
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "night" ? "daybreak" : "night";
+    setTheme(nextTheme);
+    try { localStorage.setItem("theme", nextTheme === "night" ? "dark" : "light"); } catch { /* The theme still works for this page. */ }
+  };
+
   return (
     <div className="site-shell" data-theme={theme} id="top">
       <div className="sky-noise" aria-hidden="true" />
@@ -382,11 +401,8 @@ export function Portfolio() {
           <button
             className="theme-toggle"
             type="button"
-            onClick={() =>
-              setTheme((current) =>
-                current === "night" ? "daybreak" : "night",
-              )
-            }
+            onClick={toggleTheme}
+            aria-pressed={theme === "night"}
             aria-label={
               theme === "night"
                 ? "Switch to the daybreak color theme"

@@ -1,38 +1,134 @@
+/* Shared Web Programming palette. Light mode keeps each page's original CSS. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-page: #08130E;
+  --theme-card: #10231A;
+  --theme-demo: #173024;
+  --theme-input: #0D1D15;
+  --theme-border: #2C5240;
+  --theme-control-border: #4F8A6C;
+  --theme-text: #F0FDF4;
+  --theme-secondary: #B7D3C3;
+  --theme-green: #6EE7A8;
+  --theme-badge-bg: #1F4733;
+  --theme-badge-text: #A7F3D0;
+  --theme-button: #34D399;
+  --theme-button-text: #052E1A;
+  --theme-error: #FCA5A5;
+  --theme-error-bg: #3A1F1F;
+  --theme-error-border: #8D4545;
+  --theme-warning: #FCD34D;
+  --theme-warning-bg: #392D16;
+}
+
 .global-theme-toggle {
   position: fixed;
   z-index: 99999;
   top: 14px;
   right: 14px;
   padding: 9px 13px;
-  border: 1px solid #64748b;
+  border: 1px solid #cbd5e1;
   border-radius: 999px;
   background: #fff;
   color: #172033;
   font: 600 14px/1.2 system-ui, sans-serif;
   cursor: pointer;
-  box-shadow: 0 2px 10px #0002;
+  box-shadow: 0 2px 10px #0005;
 }
 .global-theme-toggle:focus-visible { outline: 3px solid #3b82f6; outline-offset: 3px; }
-html[data-theme="dark"] { color-scheme: dark; }
+
 html[data-theme="dark"] body {
-  background-color: #111827 !important;
+  color-scheme: dark;
+  background: var(--theme-page) !important;
   background-image: none !important;
-  color: #e5e7eb !important;
+  color: var(--theme-text) !important;
 }
-html[data-theme="dark"] body :not(img):not(video):not(canvas):not(svg):not(path):not(.global-theme-toggle) {
-  border-color: #475569 !important;
+html[data-theme="dark"] body,
+html[data-theme="dark"] body * {
+  border-color: var(--theme-border) !important;
 }
-html[data-theme="dark"] body :is(h1,h2,h3,h4,h5,h6,p,li,label,small,strong,em,span,td,th,dt,dd,summary,blockquote,figcaption,a,button) {
-  color: #e5e7eb !important;
+html[data-theme="dark"] body :is(h1,h2,h3,h4,h5,h6,a,.heading,.title,.accent,.accent-text,.kicker,.eyebrow,.number,.large-number):not(.swatch-code) {
+  color: var(--theme-green) !important;
 }
-html[data-theme="dark"] body :is(main,header,footer,section,article,aside,nav,form,fieldset,pre,code,table,button,input,select,textarea,.card,.panel,.container,.box) {
-  background-color: #1f2937 !important;
+html[data-theme="dark"] body :is(p,li,label,small,strong,em,span,td,th,dt,dd,summary,blockquote,figcaption,legend,output):not(.swatch-code) {
+  color: var(--theme-text) !important;
 }
-html[data-theme="dark"] body :is([class*="card"],[class*="panel"],[class*="surface"],[class*="tile"],[class*="modal"],[class*="container"],[class*="box"],[class*="strip"],[class*="form"],[class*="item"]) {
-  background-color: #1f2937 !important;
+html[data-theme="dark"] body small { color: var(--theme-secondary) !important; }
+html[data-theme="dark"] body :is(.muted,.secondary,.subtitle,.description,.helper-text,.hint,.caption,.meta,.supporting-text,.intro,.lede,[class*="description"],[class*="detail"],[class*="hint"],[class*="note"],[class*="muted"]):not(.swatch-code) {
+  color: var(--theme-secondary) !important;
 }
-html[data-theme="dark"] body a { color: #93c5fd !important; }
-html[data-theme="dark"] body input,
-html[data-theme="dark"] body select,
-html[data-theme="dark"] body textarea { background-color: #111827 !important; }
-html[data-theme="dark"] .global-theme-toggle { background: #1f2937 !important; color: #f9fafb !important; }
+html[data-theme="dark"] body a { color: var(--theme-green) !important; }
+
+/* Surfaces, including cards made with divs and inline light backgrounds. */
+html[data-theme="dark"] body :is(header,footer,section,article,aside,nav,form,fieldset,table,details,pre,code,blockquote,
+  [class*="card"],[class*="panel"],[class*="surface"],[class*="tile"],[class*="modal"],[class*="container"],[class*="box"],
+  [class*="strip"],[class*="form"],[class*="task"],[class*="quiz"],[class*="content"],[class*="result"],[class*="output"],
+  [class*="lesson"],[class*="example"],[class*="row"],[class*="item"],[class*="hero"],[class*="about"],[class*="shell"],[class*="wrap"],
+  [class*="workspace"],[class*="sidebar"],[class*="link"],[class*="profile"],[class*="stat"],[class*="tool"],[class*="notice"],[class*="message"],
+  [role="tab"],[role="dialog"],[role="listbox"],[role="option"],[role="menu"],[role="menuitem"],li a):not([class*="swatch"]):not([class*="color-demo"]):not([class*="color-block"]):not([class*="color-box"]) {
+  background-color: var(--theme-card) !important;
+  background-image: none !important;
+}
+html[data-theme="dark"] body :is(.demo,.demo-box,.demo-panel,.preview,.live-preview,.code-example,.example-box,.output-box) {
+  background-color: var(--theme-demo) !important;
+}
+
+html[data-theme="dark"] body :is(input,select,textarea,[contenteditable="true"]) {
+  border-color: var(--theme-control-border) !important;
+  background: var(--theme-input) !important;
+  color: var(--theme-text) !important;
+  caret-color: var(--theme-green);
+}
+html[data-theme="dark"] body input::placeholder,
+html[data-theme="dark"] body textarea::placeholder { color: var(--theme-secondary) !important; opacity: 1; }
+html[data-theme="dark"] body :is(input[type="checkbox"],input[type="radio"]) { accent-color: var(--theme-button); }
+html[data-theme="dark"] body button:not(.swatch-color):not([class*="color-demo"]),
+html[data-theme="dark"] body input[type="button"],
+html[data-theme="dark"] body input[type="submit"],
+html[data-theme="dark"] body [role="button"] {
+  border-color: var(--theme-control-border) !important;
+  background-color: var(--theme-card) !important;
+  color: var(--theme-text) !important;
+}
+html[data-theme="dark"] body :is(button.primary,button[type="submit"],input[type="submit"],.primary-button,.button-primary,.btn-primary,.submit-button,[class*="primary"]) {
+  border-color: var(--theme-button) !important;
+  background-color: var(--theme-button) !important;
+  color: var(--theme-button-text) !important;
+}
+html[data-theme="dark"] body :is(button.primary,button[type="submit"],.primary-button,.button-primary,.btn-primary,.submit-button,[class*="primary"]) * {
+  color: var(--theme-button-text) !important;
+}
+html[data-theme="dark"] body :is([aria-selected="true"],[aria-pressed="true"],.active,.selected,.is-active,.is-selected) {
+  border-color: var(--theme-control-border) !important;
+  background-color: var(--theme-badge-bg) !important;
+  color: var(--theme-badge-text) !important;
+}
+html[data-theme="dark"] body :is(button:disabled,[aria-disabled="true"]) { opacity: .65; }
+html[data-theme="dark"] body :is(.badge,.pill,.tag,.chip,.number,.eyebrow,.hero-count,.header-mark,[class*="badge"],[class*="pill"],[class*="tag"],[class*="chip"],[class*="number"],[class*="status"]) {
+  border-color: var(--theme-border) !important;
+  background-color: var(--theme-badge-bg) !important;
+  color: var(--theme-badge-text) !important;
+}
+html[data-theme="dark"] body :is(.badge,.pill,.tag,.chip,.number,.eyebrow,.hero-count,.header-mark,[class*="badge"],[class*="pill"],[class*="tag"],[class*="chip"],[class*="number"],[class*="status"]) * {
+  color: var(--theme-badge-text) !important;
+}
+html[data-theme="dark"] body :is(.correct,.success,.is-correct,[data-state="success"],[class*="is-correct"]) {
+  border-color: var(--theme-control-border) !important;
+  background-color: var(--theme-badge-bg) !important;
+  color: var(--theme-badge-text) !important;
+}
+html[data-theme="dark"] body :is([aria-invalid="true"],.error,.error-message,.field-error,.invalid,[role="alert"],[data-state="error"],.error *,.error-message *,.field-error *,[class*="incorrect"],[class*="invalid"]) { color: var(--theme-error) !important; }
+html[data-theme="dark"] body :is(.incorrect,.is-incorrect,.error,.error-message,.field-error,[data-state="error"],[class*="is-incorrect"]) {
+  border-color: var(--theme-error-border) !important;
+  background-color: var(--theme-error-bg) !important;
+}
+html[data-theme="dark"] body :is(.error,.error-message,.field-error,[role="alert"]) { background-color: var(--theme-error-bg) !important; }
+html[data-theme="dark"] body :is(.warning,[data-state="warning"],.warning *) { color: var(--theme-warning) !important; }
+html[data-theme="dark"] body :is(.warning,[data-state="warning"]) { background-color: var(--theme-warning-bg) !important; }
+html[data-theme="dark"] body :is(.success,.correct,.valid,[data-state="success"],[class*="correct"]),
+html[data-theme="dark"] body :is(.success,.correct,.valid,[data-state="success"],[class*="correct"]) * { color: var(--theme-badge-text) !important; }
+html[data-theme="dark"] body :focus-visible { outline-color: var(--theme-green) !important; }
+html[data-theme="dark"] body :not(img):not(video):not(canvas):not(svg)::before,
+html[data-theme="dark"] body :not(img):not(video):not(canvas):not(svg)::after { border-color: var(--theme-border); }
+html[data-theme="dark"] .global-theme-toggle { border-color: var(--theme-control-border) !important; background: var(--theme-card) !important; color: var(--theme-text) !important; }
+html[data-theme="dark"] .global-theme-toggle:focus-visible { outline-color: var(--theme-green) !important; }
