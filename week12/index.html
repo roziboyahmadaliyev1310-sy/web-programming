@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Seven interactive React state and event exercises." />
-    <title>Week 11_2 · React State &amp; Events</title>
+    <meta name="description" content="Eight interactive Week 12 exercises for React state, event handling, and shopping cart behavior." />
+    <title>Week 12 | React State, Events &amp; Shopping Cart</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -135,6 +135,33 @@
       .todo-row input[type="checkbox"] { width: 19px; height: 19px; flex: 0 0 auto; accent-color: var(--green-600); }
       .todo-text { overflow-wrap: anywhere; }
       .todo-row.done .todo-text { color: var(--muted); text-decoration: line-through; }
+      .shop-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; }
+      .shop-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .shop-product, .shop-cart { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+      .shop-product img { display: block; width: 100%; aspect-ratio: 1.6; object-fit: cover; background: var(--green-100); }
+      .shop-product .product-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; background: var(--green-100); }
+      .shop-product .product-gallery img { aspect-ratio: .75; object-fit: contain; }
+      .shop-product-copy { padding: 14px; }
+      .shop-product-meta, .shop-cart-heading, .shop-cart-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .shop-product-meta { color: var(--green-600); font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+      .shop-product-price { color: var(--green-900); font-size: .85rem; letter-spacing: 0; white-space: nowrap; }
+      .shop-product h4 { margin: 7px 0 4px; color: var(--green-900); font: 800 1rem "Manrope", sans-serif; }
+      .shop-product p { min-height: 2.8em; margin: 0 0 13px; color: var(--muted); font-size: .82rem; }
+      .shop-cart { position: sticky; top: 18px; padding: 16px; }
+      .shop-cart-heading { padding-bottom: 12px; border-bottom: 1px solid var(--line); color: var(--green-900); }
+      .shop-cart-heading h3 { margin: 0; font: 800 1.1rem "Manrope", sans-serif; }
+      .shop-cart-items { display: grid; gap: 12px; padding: 13px 0; }
+      .shop-cart-item { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 9px; }
+      .shop-cart-item img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; background: var(--green-100); }
+      .shop-cart-item p { margin: 0; color: var(--green-900); font-size: .8rem; font-weight: 800; }
+      .shop-cart-item small { color: var(--muted); }
+      .shop-cart-item-controls { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 5px; }
+      .shop-quantity { display: inline-flex; align-items: center; gap: 7px; }
+      .shop-quantity button { width: 27px; height: 27px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--green-900); font-weight: 800; cursor: pointer; }
+      .shop-remove { border: 0; background: none; color: #9c5644; font-size: .72rem; font-weight: 800; cursor: pointer; }
+      .shop-cart-line { padding: 7px 0; color: var(--muted); font-size: .85rem; }
+      .shop-cart-line.total { margin-top: 5px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--green-900); font-size: 1rem; font-weight: 900; }
+      .shop-cart-note, .shop-cart-status { margin: 9px 0 0; color: var(--muted); font-size: .74rem; }
       .form-grid { display: grid; gap: 16px; }
       .field-error, .form-message { margin: 9px 0 0; color: var(--green-900); font-size: .85rem; font-weight: 700; }
       .form-message { padding: 12px 15px; border-radius: 14px; background: var(--green-100); }
@@ -172,6 +199,11 @@
         .list-form { grid-template-columns: 1fr; }
         .list-form .button { width: 100%; }
         .note-footer { align-items: flex-start; flex-direction: column; }
+        .shop-grid { grid-template-columns: 1fr; }
+        .shop-cart { position: static; grid-row: 1; }
+      }
+      @media (max-width: 420px) {
+        .shop-products { grid-template-columns: 1fr; }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -193,7 +225,18 @@
         { id: 4, title: "Show and hide content", short: "Toggle details", goal: "Boolean state", description: "Toggle content accessibly and keep aria-expanded in sync." },
         { id: 5, title: "Complete and filter tasks", short: "Task list", goal: "Filter state", description: "Check tasks, filter by status, and clear completed tasks." },
         { id: 6, title: "Validate a controlled form", short: "Form validation", goal: "Object state", description: "Store the name and email together, then validate after submit." },
-        { id: 7, title: "Save a note in the browser", short: "Saved note", goal: "Effect + storage", description: "Persist a note in localStorage and restore it on the next visit." }
+        { id: 7, title: "Save a note in the browser", short: "Saved note", goal: "Effect + storage", description: "Persist a note in localStorage and restore it on the next visit." },
+        { id: 8, title: "Build a shopping cart", short: "Shopping cart", goal: "Cart state", description: "Add products, update quantities, and calculate shipping and the order total from cart state." }
+      ];
+
+      const products = [
+        { id: "ceramic-mug", name: "Everyday Ceramic Mug", category: "Kitchen", description: "A softly shaped mug for slow mornings and second cups.", price: 2400, image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=85", imageAlt: "Handmade ceramic mug on a wooden table" },
+        { id: "linen-tote", name: "Market Linen Tote", category: "Accessories", description: "Roomy, sturdy, and ready for the long way home.", price: 3200, image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85", imageAlt: "Neutral canvas tote bag" },
+        { id: "desk-notebook", name: "Field Notes Journal", category: "Paper", description: "A cloth-bound notebook for ideas worth keeping.", price: 1800, image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=900&q=85", imageAlt: "Open notebook with a pen" },
+        { id: "glass-bottle", name: "Daily Glass Bottle", category: "Everyday", description: "A simple reusable bottle with a comfortable carry loop.", price: 2800, image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85", imageAlt: "Reusable clear glass water bottle" },
+        { id: "soft-throw", name: "Soft Cotton Throw", category: "Home", description: "Lightweight, textured comfort for the sofa or a picnic.", price: 5900, image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85", imageAlt: "Soft neutral throw on a living room sofa" },
+        { id: "plant-pot", name: "Little Stoneware Planter", category: "Home", description: "A small home for a windowsill favorite.", price: 2600, image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=900&q=85", imageAlt: "Green houseplant in a ceramic pot" },
+        { id: "creatine-monohydrate", name: "Creatine Monohydrate · 300 g", category: "Fitness", description: "Unflavored powder · 100 servings of 3 g each.", price: 1999, image: "images/creatine-front.jpg", imageAlt: "Front of a Nutricost creatine monohydrate container", imageBack: "images/creatine-back.jpg", imageBackAlt: "Nutrition and product information on the back of the container" }
       ];
 
       const examples = {
@@ -337,6 +380,27 @@
       <button onClick={() => setNote("")}>Clear</button>
     </>
   );
+}`,
+        8: `function ShoppingCart() {
+  const [cart, setCart] = useState([]);
+
+  function addProduct(productId) {
+    setCart(current => {
+      const found = current.find(item => item.id === productId);
+      return found
+        ? current.map(item => item.id === productId
+            ? { ...item, quantity: item.quantity + 1 }
+            : item)
+        : [...current, { id: productId, quantity: 1 }];
+    });
+  }
+
+  const subtotal = cart.reduce((sum, item) => {
+    const product = products.find(product => product.id === item.id);
+    return sum + product.price * item.quantity;
+  }, 0);
+  const shipping = subtotal === 0 || subtotal >= 7500 ? 0 : 600;
+  return <p>Total: {formatPrice(subtotal + shipping)}</p>;
 }`
       };
 
@@ -359,6 +423,8 @@
         const [note, setNote] = useState("");
         const [noteLoaded, setNoteLoaded] = useState(false);
         const [noteStatus, setNoteStatus] = useState("Loading saved note…");
+        const [cart, setCart] = useState([]);
+        const [cartStatus, setCartStatus] = useState("");
 
         // Restore once before the second effect begins persisting edits.
         useEffect(() => {
@@ -393,6 +459,13 @@
           taskFilter === "All" || (taskFilter === "Done" ? task.done : !task.done)
         );
         const completedCount = tasks.filter(task => task.done).length;
+        const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const subtotal = cart.reduce((sum, item) => {
+          const product = products.find(entry => entry.id === item.id);
+          return sum + (product ? product.price * item.quantity : 0);
+        }, 0);
+        const shipping = subtotal === 0 || subtotal >= 7500 ? 0 : 600;
+        const formatPrice = cents => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(cents / 100);
 
         function selectExercise(id) {
           setActiveId(id);
@@ -425,6 +498,26 @@
             return;
           }
           setFormMessage(`Thanks, ${form.name.trim()}! Your form is valid.`);
+        }
+
+        function updateCart(action, productId) {
+          const product = products.find(entry => entry.id === productId);
+          if (!product) return;
+          const existing = cart.find(item => item.id === productId);
+          if (action === "add" || action === "increase") {
+            setCart(current => existing
+              ? current.map(item => item.id === productId ? { ...item, quantity: item.quantity + 1 } : item)
+              : [...current, { id: productId, quantity: 1 }]);
+            setCartStatus(`${product.name} added to your bag.`);
+          } else if (action === "decrease" && existing) {
+            setCart(current => existing.quantity === 1
+              ? current.filter(item => item.id !== productId)
+              : current.map(item => item.id === productId ? { ...item, quantity: item.quantity - 1 } : item));
+            setCartStatus(existing.quantity === 1 ? `${product.name} removed from your bag.` : `${product.name} quantity decreased.`);
+          } else if (action === "remove" && existing) {
+            setCart(current => current.filter(item => item.id !== productId));
+            setCartStatus(`${product.name} removed from your bag.`);
+          }
         }
 
         function renderExercise() {
@@ -485,6 +578,23 @@
                 <textarea className="text-area" id="saved-note" value={note} onChange={event => setNote(event.target.value)} placeholder="Write a thought to keep for later…" />
                 <div className="note-footer"><span className="save-status" role="status"><span className="save-dot" />{noteStatus}</span><button className="button secondary" onClick={() => setNote("")} disabled={!note}>Clear note</button></div>
               </div>;
+            case 8:
+              return <div className="shop-grid">
+                <section aria-label="Products">
+                  <div className="panel-top"><h3>The collection</h3><span className="live-pill">Add products to your bag</span></div>
+                  <div className="shop-products">{products.map(product => <article className="shop-product" key={product.id}>
+                    {product.imageBack ? <div className="product-gallery"><img src={product.image} alt={product.imageAlt} loading="lazy" /><img src={product.imageBack} alt={product.imageBackAlt} loading="lazy" /></div> : <img src={product.image} alt={product.imageAlt} loading="lazy" />}
+                    <div className="shop-product-copy"><div className="shop-product-meta"><span>{product.category}</span><strong className="shop-product-price">{formatPrice(product.price)}</strong></div><h4>{product.name}</h4><p>{product.description}</p><button className="button" type="button" onClick={() => updateCart("add", product.id)}>Add to bag</button></div>
+                  </article>)}</div>
+                </section>
+                <aside className="shop-cart" aria-label="Shopping cart">
+                  <div className="shop-cart-heading"><h3>Your bag</h3><span className="live-pill">{itemCount}</span></div>
+                  <div className="shop-cart-items" aria-live="polite">{cart.length === 0 ? <p className="empty-state">Your bag is waiting for something good.</p> : cart.map(item => { const product = products.find(entry => entry.id === item.id); return <article className="shop-cart-item" key={item.id}><img src={product.image} alt="" /><div><p>{product.name}</p><small>{formatPrice(product.price * item.quantity)}</small><div className="shop-cart-item-controls"><span className="shop-quantity" aria-label={`Quantity for ${product.name}`}><button type="button" onClick={() => updateCart("decrease", item.id)} aria-label={`Decrease ${product.name} quantity`}>−</button><strong>{item.quantity}</strong><button type="button" onClick={() => updateCart("increase", item.id)} aria-label={`Increase ${product.name} quantity`}>+</button></span><button className="shop-remove" type="button" onClick={() => updateCart("remove", item.id)}>Remove</button></div></div></article>; })}</div>
+                  <div className="shop-cart-line"><span>Subtotal</span><strong>{formatPrice(subtotal)}</strong></div><div className="shop-cart-line"><span>Shipping</span><strong>{shipping === 0 ? (subtotal === 0 ? "—" : "Free") : formatPrice(shipping)}</strong></div><div className="shop-cart-line total"><span>Total</span><strong>{formatPrice(subtotal + shipping)}</strong></div>
+                  <button className="button" type="button" disabled={!itemCount} onClick={() => setCartStatus("Thanks! Checkout is a demo and no order was placed.")}>Continue to checkout</button>
+                  <p className="shop-cart-note">Shipping is free for orders over $75.</p><p className="shop-cart-status" role="status" aria-live="polite">{cartStatus}</p>
+                </aside>
+              </div>;
             default:
               return null;
           }
@@ -493,13 +603,13 @@
         return <main className="app-shell">
           <div className="topbar"><a className="brand" href="../index.html"><span className="brand-mark" aria-hidden="true">↗</span><span>Ruziboy · Coursework</span></a><a className="home-link" href="../index.html">Coursework home ↑</a></div>
           <header className="hero">
-            <div><p className="eyebrow">Week 11_2 · React State &amp; Events</p><h1>Make the interface respond.</h1><p className="hero-copy">Practice updating the screen from user input with React state and event handlers. Pick an exercise, try it out, and open the code example when you’re ready.</p></div>
-            <div className="hero-count" aria-label="Seven interactive exercises"><strong>07</strong><span>hands-on labs</span></div>
+            <div><p className="eyebrow">Week 12 · React State, Events &amp; Shopping Cart</p><h1>Make the interface respond.</h1><p className="hero-copy">Practice updating the screen from user input with React state and event handlers. Pick an exercise, try it out, and open the code example when you’re ready.</p></div>
+            <div className="hero-count" aria-label="Eight interactive exercises"><strong>08</strong><span>hands-on labs</span></div>
           </header>
 
           <div className="workspace">
             <aside className="sidebar" aria-label="Exercise navigation">
-              <div className="sidebar-heading"><h2>Choose an exercise</h2><span className="progress-pill">{visited.length} / 7 explored</span></div>
+              <div className="sidebar-heading"><h2>Choose an exercise</h2><span className="progress-pill">{visited.length} / 8 explored</span></div>
               <nav className="exercise-nav">
                 {exercises.map(exercise => <button key={exercise.id} className={`nav-item${activeId === exercise.id ? " active" : ""}`} aria-current={activeId === exercise.id ? "step" : undefined} onClick={() => selectExercise(exercise.id)}>
                   <span className="nav-number">E{exercise.id}</span><span className="nav-copy"><span className="nav-title">{exercise.short}</span><span className="nav-goal">{exercise.goal}</span></span><span className="nav-check" aria-hidden="true">{visited.includes(exercise.id) ? "✓" : "›"}</span>
@@ -509,11 +619,11 @@
             </aside>
 
             <section className="work-card" aria-live="polite">
-              <div className="exercise-head"><span className="exercise-mark">E{activeExercise.id}</span><div><p className="exercise-label">React state &amp; events · Exercise {activeExercise.id} of 7</p><h2>{activeExercise.title}</h2></div><span className="goal-pill">{activeExercise.goal}</span></div>
+              <div className="exercise-head"><span className="exercise-mark">E{activeExercise.id}</span><div><p className="exercise-label">Week 12 · Exercise {activeExercise.id} of 8</p><h2>{activeExercise.title}</h2></div><span className="goal-pill">{activeExercise.goal}</span></div>
               <div className="exercise-body"><p className="hint">{activeExercise.description}</p>
                 {renderExercise()}
                 <details className="example-details"><summary>View React example</summary><div className="code-wrap"><pre><code>{examples[activeId]}</code></pre></div></details>
-                <div className="bottom-nav"><button className="nav-step" disabled={activeId === 1} onClick={() => selectExercise(activeId - 1)}>← Previous</button><button className="nav-step" disabled={activeId === 7} onClick={() => selectExercise(activeId + 1)}>Next exercise →</button></div>
+                <div className="bottom-nav"><button className="nav-step" disabled={activeId === 1} onClick={() => selectExercise(activeId - 1)}>← Previous</button><button className="nav-step" disabled={activeId === 8} onClick={() => selectExercise(activeId + 1)}>Next exercise →</button></div>
               </div>
             </section>
           </div>

@@ -117,8 +117,8 @@ export const projects: Project[] = [
     description:
       "A small storefront with a product list, responsive cart, and live order total.",
     details:
-      "Seven product cards connect to a state-driven cart. Add items, adjust quantities, remove products, and watch the subtotal, shipping, and total update immediately.",
-    technologies: ["HTML", "CSS", "JavaScript", "DOM state"],
+      "Seven product cards connect to a React state-driven cart. Add items, adjust quantities, remove products, and watch the subtotal, shipping, and total update immediately.",
+    technologies: ["React", "HTML", "CSS", "JavaScript"],
     skills: [
       "html-css",
       "javascript",
@@ -127,9 +127,9 @@ export const projects: Project[] = [
       "github-pages",
     ],
     liveUrl:
-      "https://roziboyahmadaliyev1310-sy.github.io/web-programming/week12-1/",
+      "https://roziboyahmadaliyev1310-sy.github.io/web-programming/week12/",
     sourceUrl:
-      "https://github.com/roziboyahmadaliyev1310-sy/web-programming/tree/main/week12-1",
+      "https://github.com/roziboyahmadaliyev1310-sy/web-programming/tree/main/week12",
     status: "coursework",
     visual: "atlas",
   },
