@@ -559,6 +559,29 @@
   margin-bottom: 0;
 }
 
+.portfolio-gallery { display: grid; gap: 18px; }
+.gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.gallery-item {
+  display: grid; min-height: 116px; align-content: center; justify-items: center; gap: 10px;
+  padding: 14px; border: 1px solid #31435d; border-radius: 14px;
+  background: linear-gradient(145deg, #17253a, #131e30); color: #eaf1fb;
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.gallery-item:hover, .gallery-item:focus-visible { border-color: #78aaff; outline: 3px solid #86b5ff; outline-offset: 2px; }
+.gallery-item.is-selected { border-color: #78aaff; background: #19345a; box-shadow: 0 0 0 1px #3a78df; }
+.gallery-item img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+.gallery-icon { color: #9dc5ff; font-size: 1.8rem; }
+.gallery-featured {
+  display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); align-items: center;
+  gap: 24px; padding: 20px; border: 1px solid #31435d; border-radius: 16px;
+  background: linear-gradient(145deg, #17253a, #131e30);
+}
+.gallery-featured > img, .gallery-featured-placeholder { width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; object-fit: cover; }
+.gallery-featured-placeholder { display: grid; place-items: center; background: #203653; color: #a9cbff; font-size: 4rem; }
+.gallery-featured h3 { margin: 0 0 8px; color: #fff; }
+.gallery-featured p:not(.eyebrow) { color: #bdc9dc; line-height: 1.6; }
+.link-status { color: #91a1b8; font-size: 0.82rem; }
+
 .product-board {
   display: grid;
   gap: 18px;
@@ -1062,9 +1085,12 @@
   .reusable-card-demo,
   .product-grid,
   .course-grid,
-  .grade-grid {
+  .grade-grid,
+  .gallery-grid {
     grid-template-columns: 1fr;
   }
+
+  .gallery-featured { grid-template-columns: 1fr; }
 
   .student-card {
     padding: 20px;

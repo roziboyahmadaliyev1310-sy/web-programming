@@ -4,6 +4,7 @@ import SelfChecker from './components/SelfChecker.jsx'
 import StudentProfileCard from './components/StudentProfileCard.jsx'
 import Task2 from './components/Task2.jsx'
 import Task3 from './components/Task3.jsx'
+import Task4 from './components/Task4.jsx'
 import Task5 from './components/Task5.jsx'
 import appSource from './App.jsx?raw'
 import studentProfileCardSource from './components/StudentProfileCard.jsx?raw'
@@ -71,7 +72,7 @@ function App() {
               <div className="student-grid">
                 <div className="student-card-wrap">
                   <StudentProfileCard
-                    name="RUZIBOY"
+                    name="Minji Park"
                     studentId="202539434"
                     major="Computer Engineering"
                     year={2025}
@@ -80,7 +81,7 @@ function App() {
                 </div>
                 <div className="student-card-wrap">
                   <StudentProfileCard
-                    name="AKHMADJON"
+                    name="Joon Lee"
                     studentId="202539568"
                     major="Computer Engineering"
                     year={2025}
@@ -90,8 +91,8 @@ function App() {
                 <div className="student-card-wrap sample-card-wrap">
                   <span className="sample-badge">Sample data</span>
                   <StudentProfileCard
-                    name="Sample Student"
-                    studentId="000000000"
+                    name="Asilbek"
+                    studentId="202439457"
                     major="Computer Engineering"
                     year={2025}
                     gpa={3.8}
@@ -105,8 +106,9 @@ function App() {
                 places.
               </p>
               <p className="incomplete-note">
-                Draft: only 2 of the 7 Task 11-A rubric checks were provided.
-                The other 5 are not assessed yet.
+                The assignment sheet with all seven rubric checks is missing. The
+                self-checker below reports observable implementation facts only;
+                it does not score the rubric.
               </p>
               <SelfChecker taskId="task-1" appSource={appSource} />
               <CodeViewer
@@ -124,23 +126,11 @@ function App() {
           <Task2 />
         ) : activeTab === 'task-3' ? (
           <Task3 />
+        ) : activeTab === 'task-4' ? (
+          <Task4 />
         ) : activeTab === 'task-5' ? (
           <Task5 />
-        ) : (
-          <div className="coming-soon">
-            <p className="eyebrow">TASK 4 · INCOMPLETE</p>
-            <h2>Portfolio Gallery</h2>
-            <p>
-              The Task 4 instructions were not included in the available prompt,
-              so its gallery is not implemented.
-            </p>
-            <p>
-              Share the complete Task 4 instructions to continue without
-              guessing requirements.
-            </p>
-            <SelfChecker taskId="task-4" />
-          </div>
-        )}
+        ) : null}
       </section>
 
       <section className="project-links" aria-label="Project links">

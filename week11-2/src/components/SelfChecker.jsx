@@ -6,6 +6,7 @@ function SelfChecker({
   notificationSource = '',
   productCardSource = '',
   courseBoardSource = '',
+  gallerySource = '',
 }) {
   const [results, setResults] = useState(null)
 
@@ -21,16 +22,6 @@ function SelfChecker({
       return
     }
 
-    if (taskId === 'task-4') {
-      setResults([
-        {
-          label: 'Task 4 checks are unavailable until its instructions are provided',
-          status: 'not-tested',
-        },
-      ])
-      return
-    }
-
     let checks = []
 
     if (taskId === 'task-1') {
@@ -38,14 +29,14 @@ function SelfChecker({
       const hasSampleLabel = Boolean(
         surface.querySelector('.sample-badge')?.textContent?.includes('Sample data'),
       )
-      const expectedStudentIds = ['202539434', '202539568', '000000000']
+      const expectedStudentIds = ['202539434', '202539568', '202439457']
       const renderedStudentDetails = [
         ...surface.querySelectorAll('.student-details dd'),
       ].map((detail) => detail.textContent.trim())
 
       checks = [
         {
-          label: 'My student ID is present as a StudentProfileCard prop',
+          label: 'The configured student ID is present as a StudentProfileCard prop',
           status: appSource.includes('studentId="202539434"')
             ? 'passed'
             : 'needs-attention',
@@ -67,6 +58,32 @@ function SelfChecker({
             expectedStudentIds.every((id) => renderedStudentDetails.includes(id))
               ? 'passed'
               : 'needs-attention',
+        },
+      ]
+    }
+
+    if (taskId === 'task-4') {
+      const gallery = surface.querySelector('.portfolio-gallery')
+      const items = [...surface.querySelectorAll('[data-gallery-item]')]
+      const selected = surface.querySelector('[data-gallery-item][aria-pressed="true"]')
+      const featured = surface.querySelector('[data-gallery-featured]')
+      const image = surface.querySelector('.gallery-featured img')
+      checks = [
+        {
+          label: 'Seven selectable gallery tiles are rendered',
+          status: items.length === 7 ? 'passed' : 'needs-attention',
+        },
+        {
+          label: 'The selected tile matches the featured item',
+          status: Boolean(selected && featured && selected.dataset.galleryItem === featured.dataset.galleryFeatured && gallery?.dataset.gallerySelected === selected.dataset.galleryItem) ? 'passed' : 'needs-attention',
+        },
+        {
+          label: 'Selecting another tile updates the featured item',
+          status: gallerySource.includes('onClick={() => setSelectedId(item.id)}') && gallerySource.includes('data-gallery-featured={selected.id}') ? 'passed' : 'needs-attention',
+        },
+        {
+          label: 'The portfolio feature displays its local image',
+          status: selected?.dataset.galleryItem === 'portfolio' && image?.getAttribute('src') ? 'passed' : 'needs-attention',
         },
       ]
     }
@@ -290,11 +307,9 @@ function SelfChecker({
       </p>
       {results && (
         <div className="self-check-results" aria-live="polite">
-          {taskId !== 'task-4' && (
-            <p className="self-check-summary">
-              {passedCount} of {results.length} checks passed.
-            </p>
-          )}
+          <p className="self-check-summary">
+            {passedCount} of {results.length} checks passed. Each result reflects the rendered UI or source check shown above.
+          </p>
           <ul>
             {results.map((result) => (
               <li className={`check-${result.status}`} key={result.label}>

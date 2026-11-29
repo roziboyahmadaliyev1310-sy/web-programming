@@ -1,16 +1,15 @@
-# React + Vite
+# Week 11-2 · React Components & Props
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This Vite app is linked from the repository homepage and hosted as a static
+folder. The homepage opens `dist/index.html`, so rebuild the committed static
+files after changing the source.
 
-Currently, two official plugins are available:
+```sh
+npm install
+npm run dev
+npm run build
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Commit the updated `dist/` folder with source changes so static hosting serves
+the latest app. Vite uses relative asset URLs so the build works below
+`/week11-2/` as well as from a local preview.

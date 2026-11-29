@@ -10,20 +10,20 @@ import profileSource from './ProfileCard.jsx?raw'
 const profiles = [
   {
     id: 'my-profile',
-    name: 'RUZIBOY',
+    name: 'Minho Kang',
     role: 'Computer Engineering Student',
     email: 'roziboyakhmadaliyev1310@gmail.com',
   },
   {
     id: 'sample-profile-1',
-    name: 'Sample Student',
+    name: 'Hana Choi',
     role: 'Sample Researcher',
     email: 'student@example.invalid',
     isSample: true,
   },
   {
     id: 'sample-profile-2',
-    name: 'Sample Designer',
+    name: 'Eunji Park',
     role: 'Sample Designer',
     email: 'designer@example.invalid',
     isSample: true,

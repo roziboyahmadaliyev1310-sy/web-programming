@@ -3,20 +3,20 @@ import CourseCard from './CourseCard.jsx'
 import GradeCard from './GradeCard.jsx'
 
 const courses = [
-  { id: 'c-1', title: 'React Fundamentals', instructor: 'Alex Kim', credits: 3, required: true },
-  { id: 'c-2', title: 'Web Accessibility', instructor: 'Jamie Lee', credits: 2, required: true },
-  { id: 'c-3', title: 'Interface Design', instructor: 'Morgan Park', credits: 3, required: false },
-  { id: 'c-4', title: 'JavaScript Essentials', instructor: 'Taylor Choi', credits: 3, required: true },
-  { id: 'c-5', title: 'Creative Coding', instructor: 'Jordan Han', credits: 2, required: false },
+  { id: 'c-1', title: 'React Fundamentals', instructor: 'Sora Yoon', credits: 3, required: true },
+  { id: 'c-2', title: 'Web Accessibility', instructor: 'Daniel Kwon', credits: 2, required: true },
+  { id: 'c-3', title: 'Interface Design', instructor: 'Nari Song', credits: 3, required: false },
+  { id: 'c-4', title: 'JavaScript Essentials', instructor: 'Jiho Moon', credits: 3, required: true },
+  { id: 'c-5', title: 'Creative Coding', instructor: 'Yejun Seo', credits: 2, required: false },
 ]
 
 const students = [
-  { id: 'SAMPLE-01', name: 'Minji Park', score: 94 },
-  { id: 'SAMPLE-02', name: 'Joon Lee', score: 82 },
-  { id: 'SAMPLE-03', name: 'Yuna Choi', score: 71 },
-  { id: 'SAMPLE-04', name: 'Doyun Kim', score: 59 },
-  { id: 'SAMPLE-05', name: 'Sora Han', score: 45 },
-  { id: 'SAMPLE-06', name: 'Harin Lim', score: 60 },
+  { id: 'SAMPLE-01', name: 'Arin Jeong', score: 94 },
+  { id: 'SAMPLE-02', name: 'Taemin Ryu', score: 82 },
+  { id: 'SAMPLE-03', name: 'Yuna Baek', score: 71 },
+  { id: 'SAMPLE-04', name: 'Seojun Oh', score: 59 },
+  { id: 'SAMPLE-05', name: 'Nari Cho', score: 45 },
+  { id: 'SAMPLE-06', name: 'Hyejin Nam', score: 60 },
 ]
 
 function CourseGradeBoard() {
