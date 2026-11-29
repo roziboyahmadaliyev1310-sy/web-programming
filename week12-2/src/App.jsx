@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import WeatherDashboard from './components/WeatherDashboard.jsx';
 import GitHubFinder from './components/GitHubFinder.jsx';
 import StudyGuide from './components/StudyGuide.jsx';
@@ -13,11 +13,28 @@ const tabs = [
   { id: 'quiz', label: 'Task 5: Sprint Quiz', Component: SprintQuiz },
 ];
 
+function initialTheme() {
+  try {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme;
+  } catch { /* Storage may be unavailable. */ }
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
 export default function App() {
   const [active, setActive] = useState('weather');
   const [visited, setVisited] = useState(['weather']);
+  const [theme, setTheme] = useState(initialTheme);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0B0B0B' : '#FFFFFF');
+    try { localStorage.setItem('theme', theme); }
+    catch { /* The theme still works when storage is unavailable. */ }
+  }, [theme]);
+
   return <main className="app-shell">
-    <header className="site-header"><div><p className="kicker">FRIDAY · WEEK 12</p><h1>Week 12_2: React Effects &amp; useEffect (Friday)</h1><p className="lede">APIs, effects, cleanup patterns, and a quick knowledge check.</p></div><span className="header-mark">useEffect<span>( )</span></span></header>
+    <header className="site-header"><div><p className="kicker">FRIDAY · WEEK 12</p><h1>Week 12_2: React Effects &amp; useEffect (Friday)</h1><p className="lede">APIs, effects, cleanup patterns, and a quick knowledge check.</p></div><div className="header-actions"><button className="theme-toggle" type="button" aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} aria-pressed={theme === 'dark'} onClick={() => setTheme(current => current === 'light' ? 'dark' : 'light')}><span aria-hidden="true">{theme === 'light' ? '☾' : '☀'}</span></button><span className="header-mark">useEffect<span>( )</span></span></div></header>
     <nav className="main-tabs" aria-label="Week 12 Friday tasks" role="tablist">{tabs.map(tab => <button key={tab.id} type="button" role="tab" aria-selected={active === tab.id} className={`main-tab${active === tab.id ? ' active' : ''}`} onClick={() => { setActive(tab.id); setVisited(current => current.includes(tab.id) ? current : [...current, tab.id]); }}>{tab.label}</button>)}</nav>
     <div className="tab-content">{tabs.map(({ id, Component }) => visited.includes(id) && <section className="tab-panel" key={id} role="tabpanel" hidden={active !== id}><Component /></section>)}</div>
     <footer className="site-footer">Week 12_2 · React Effects &amp; useEffect <span>React · Vite · JavaScript</span></footer>
