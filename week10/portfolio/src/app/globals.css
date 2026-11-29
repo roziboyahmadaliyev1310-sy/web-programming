@@ -79,26 +79,23 @@ a {
 
 .site-shell[data-theme="daybreak"] {
   color-scheme: light;
-  --sky: #f8e9dc;
-  --sky-raised: #fff3e8;
-  --sky-card: rgba(255, 249, 242, 0.88);
-  --sky-card-strong: #fff8f0;
-  --ink: #34223a;
-  --ink-soft: #59485d;
-  --muted: #796a7d;
-  --muted-strong: #635568;
-  --line: rgba(69, 43, 69, 0.14);
-  --line-strong: rgba(156, 100, 34, 0.35);
-  --gold: #a86e22;
-  --gold-bright: #875211;
-  --coral: #c94f50;
-  --teal: #357f78;
-  --button-ink: #211831;
-  --shadow: rgba(68, 43, 56, 0.12);
-  background:
-    radial-gradient(ellipse at 86% 9%, rgba(255, 177, 143, 0.36), transparent 34rem),
-    radial-gradient(ellipse at 9% 54%, rgba(154, 197, 192, 0.28), transparent 35rem),
-    var(--sky);
+  --sky: #FFFFFF;
+  --sky-raised: #F4F4F4;
+  --sky-card: #FFFFFF;
+  --sky-card-strong: #F4F4F4;
+  --ink: #111111;
+  --ink-soft: #5F6368;
+  --muted: #5F6368;
+  --muted-strong: #14532D;
+  --line: #D1D1D1;
+  --line-strong: #16834B;
+  --gold: #16834B;
+  --gold-bright: #116B3B;
+  --coral: #9B1C1C;
+  --teal: #16834B;
+  --button-ink: #FFFFFF;
+  --shadow: rgba(0, 0, 0, 0.08);
+  background: var(--sky);
 }
 
 .site-shell[data-theme="night"] .sky-glow--one {
