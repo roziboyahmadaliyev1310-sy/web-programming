@@ -105,11 +105,6 @@ function App() {
                 each student’s profile. The GPA is formatted to two decimal
                 places.
               </p>
-              <p className="incomplete-note">
-                The assignment sheet with all seven rubric checks is missing. The
-                self-checker below reports observable implementation facts only;
-                it does not score the rubric.
-              </p>
               <SelfChecker taskId="task-1" appSource={appSource} />
               <CodeViewer
                 examples={[
