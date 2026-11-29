@@ -6,7 +6,12 @@ import componentSource from './GitHubFinder.jsx?raw';
 import randomSource from '../githubUtils.js?raw';
 import abortSource from '../useAbortableRequest.js?raw';
 
-const presets = ['octocat', 'torvalds', 'gaearon'];
+const presets = [
+  { login: 'octocat', label: 'octocat' },
+  { login: 'torvalds', label: 'torvalds' },
+  { login: 'gaearon', label: 'gaearon' },
+  { login: 'roziboyahmadaliyev1310-sy', label: 'Mine' },
+];
 
 export default function GitHubFinder() {
   const [username, setUsername] = useState('');
@@ -68,7 +73,7 @@ export default function GitHubFinder() {
     }
   }
 
-  useEffect(() => { randomAccount(); }, []); // Load one account when this tab first mounts.
+  useEffect(() => { fetchProfile('roziboyahmadaliyev1310-sy'); }, []); // Show the student's GitHub profile when this tab first mounts.
 
   const files = [
     { label: 'GitHubFinder.jsx', source: componentSource },
@@ -86,7 +91,7 @@ export default function GitHubFinder() {
           <button className="button primary" type="submit" disabled={loading}>Search Profile</button>
           <button className="button" type="button" onClick={randomAccount} disabled={loading}>Random Account</button>
         </form>
-        <div className="preset-row"><span className="secondary">Try a preset</span>{presets.map(preset => <button className="chip" key={preset} type="button" onClick={() => { setUsername(preset); fetchProfile(preset); }}>{preset}</button>)}</div>
+        <div className="preset-row"><span className="secondary">Try a preset</span>{presets.map(preset => <button className="chip" key={preset.login} type="button" onClick={() => { setUsername(preset.login); fetchProfile(preset.login); }}>{preset.label}</button>)}</div>
         {recent.length > 0 && <div className="preset-row"><span className="secondary">Recent</span>{recent.map(login => <button className="chip" key={login} type="button" onClick={() => { setUsername(login); fetchProfile(login); }}>{login}</button>)}</div>}
         {loading && <p className="message" role="status">Loading profile…</p>}
         {error && <p className="message error" role="alert">{error}</p>}
