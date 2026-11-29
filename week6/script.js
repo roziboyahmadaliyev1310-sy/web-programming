@@ -1,22 +1,3 @@
-const themeToggle = document.querySelector('.theme-toggle');
-
-if (themeToggle) {
-  const savedTheme = localStorage.getItem('week7-theme');
-  if (savedTheme === 'dark') document.body.classList.add('dark');
-
-  const updateThemeLabel = () => {
-    const isDark = document.body.classList.contains('dark');
-    themeToggle.textContent = isDark ? '☀️ Light' : '🌙 Dark';
-  };
-
-  updateThemeLabel();
-  themeToggle.addEventListener('click', () => {
-    document.body.classList.toggle('dark');
-    localStorage.setItem('week7-theme', document.body.classList.contains('dark') ? 'dark' : 'light');
-    updateThemeLabel();
-  });
-}
-
 const apiConfigs = {
   joke: {
     url: 'https://official-joke-api.appspot.com/random_joke',

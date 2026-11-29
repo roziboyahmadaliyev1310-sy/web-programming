@@ -28,6 +28,9 @@ html[data-theme="dark"] body :is(h1,h2,h3,h4,h5,h6,p,li,label,small,strong,em,sp
 html[data-theme="dark"] body :is(main,header,footer,section,article,aside,nav,form,fieldset,pre,code,table,button,input,select,textarea,.card,.panel,.container,.box) {
   background-color: #1f2937 !important;
 }
+html[data-theme="dark"] body :is([class*="card"],[class*="panel"],[class*="surface"],[class*="tile"],[class*="modal"],[class*="container"],[class*="box"],[class*="strip"],[class*="form"],[class*="item"]) {
+  background-color: #1f2937 !important;
+}
 html[data-theme="dark"] body a { color: #93c5fd !important; }
 html[data-theme="dark"] body input,
 html[data-theme="dark"] body select,
