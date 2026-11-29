@@ -63,13 +63,21 @@ html[data-theme="dark"] body a { color: var(--theme-green) !important; }
 html[data-theme="dark"] body :is(header,footer,section,article,aside,nav,form,fieldset,table,details,pre,code,blockquote,
   [class*="card"],[class*="panel"],[class*="surface"],[class*="tile"],[class*="modal"],[class*="container"],[class*="box"],
   [class*="strip"],[class*="form"],[class*="task"],[class*="quiz"],[class*="content"],[class*="result"],[class*="output"],
-  [class*="lesson"],[class*="example"],[class*="row"],[class*="item"],[class*="hero"],[class*="about"],[class*="shell"],[class*="wrap"],
-  [class*="workspace"],[class*="sidebar"],[class*="link"],[class*="profile"],[class*="stat"],[class*="tool"],[class*="notice"],[class*="message"],
+  [class*="lesson"],[class*="example"],[class*="row"],[class*="item"],[class*="hero"],[class*="about"],[class*="shell"],[class*="wrap"],.page,.section,
+  [class*="workspace"],[class*="sidebar"],[class*="link"],[class*="profile"],[class*="stat"],[class*="tool"],[class*="notice"],[class*="message"],li,
+  [class*="notification-list"],[class*="notification-item"],[class*="notification-panel"],[class*="embed"],[class*="orbit"],[class*="tabs"],[class*="bubble"],[class*="log"],.student,.student-item,.student-card,iframe,
   [role="tab"],[role="dialog"],[role="listbox"],[role="option"],[role="menu"],[role="menuitem"],li a):not([class*="swatch"]):not([class*="color-demo"]):not([class*="color-block"]):not([class*="color-box"]) {
   background-color: var(--theme-card) !important;
   background-image: none !important;
 }
-html[data-theme="dark"] body :is(.demo,.demo-box,.demo-panel,.preview,.live-preview,.code-example,.example-box,.output-box) {
+html[data-theme="dark"] body :is(.demo,.demo-box,.demo-panel,.demo-item,.demo-output,.demo-bubble-inner,.demo-log li,.preview,.live-preview,.code-example,.example-box,.output-box,.border-box,#output,#math-output) {
+  background-color: var(--theme-demo) !important;
+}
+html[data-theme="dark"] body main {
+  background-color: var(--theme-page) !important;
+  background-image: none !important;
+}
+html[data-theme="dark"] body :is(.theme-box,.quote,.empty-state,.drop-zone,.choice-content,.screen-sparkle,.preview-empty,.code-wrap,.upload-icon) {
   background-color: var(--theme-demo) !important;
 }
 
@@ -103,13 +111,40 @@ html[data-theme="dark"] body :is([aria-selected="true"],[aria-pressed="true"],.a
   background-color: var(--theme-badge-bg) !important;
   color: var(--theme-badge-text) !important;
 }
+/* Preserve the deliberate yellow control in the Week 4 dark-mode lesson. */
+html[data-theme="dark"] body .profile-card.dark #toggle-btn {
+  border-color: #F7DF1E !important;
+  background-color: #F7DF1E !important;
+  color: #3A3000 !important;
+}
+html[data-theme="dark"] body .profile-card:not(.dark) #toggle-btn {
+  border-color: #c8d4f0 !important;
+  background-color: #e8eefa !important;
+  color: #1a2340 !important;
+}
+html[data-theme="dark"] body .profile-card {
+  border-color: #c8d4f0 !important;
+  background-color: #fff !important;
+  color: #1a2340 !important;
+}
+html[data-theme="dark"] body .profile-card.dark {
+  border-color: #3a4a70 !important;
+  background-color: #1a2340 !important;
+  color: #fff !important;
+}
+html[data-theme="dark"] body .profile-card :is(h1,h2,h3,p,span,strong,small) { color: #1a2340 !important; }
+html[data-theme="dark"] body .profile-card.dark :is(h1,h2,h3,p,span,strong,small) { color: #fff !important; }
+html[data-theme="dark"] body .profile-card .role { color: #5a6a8a !important; }
+html[data-theme="dark"] body .profile-card.dark .role { color: #c8d4f0 !important; }
+html[data-theme="dark"] body .profile-card .eyebrow { background: transparent !important; color: #1a56db !important; }
+html[data-theme="dark"] body .profile-card.dark .eyebrow { color: #1a56db !important; }
 html[data-theme="dark"] body :is(button:disabled,[aria-disabled="true"]) { opacity: .65; }
-html[data-theme="dark"] body :is(.badge,.pill,.tag,.chip,.number,.eyebrow,.hero-count,.header-mark,[class*="badge"],[class*="pill"],[class*="tag"],[class*="chip"],[class*="number"],[class*="status"]) {
+html[data-theme="dark"] body :is(.badge,.pill,.tag,.chip,.skill,.number,.eyebrow,.hero-count,.header-mark,.step-label span,.upload-icon,[class*="badge"],[class*="pill"],[class*="tag"],[class*="chip"],[class*="number"],[class*="status"],[class*="success"]) {
   border-color: var(--theme-border) !important;
   background-color: var(--theme-badge-bg) !important;
   color: var(--theme-badge-text) !important;
 }
-html[data-theme="dark"] body :is(.badge,.pill,.tag,.chip,.number,.eyebrow,.hero-count,.header-mark,[class*="badge"],[class*="pill"],[class*="tag"],[class*="chip"],[class*="number"],[class*="status"]) * {
+html[data-theme="dark"] body :is(.badge,.pill,.tag,.chip,.skill,.number,.eyebrow,.hero-count,.header-mark,.step-label span,.upload-icon,[class*="badge"],[class*="pill"],[class*="tag"],[class*="chip"],[class*="number"],[class*="status"],[class*="success"]) * {
   color: var(--theme-badge-text) !important;
 }
 html[data-theme="dark"] body :is(.correct,.success,.is-correct,[data-state="success"],[class*="is-correct"]) {
@@ -117,14 +152,19 @@ html[data-theme="dark"] body :is(.correct,.success,.is-correct,[data-state="succ
   background-color: var(--theme-badge-bg) !important;
   color: var(--theme-badge-text) !important;
 }
-html[data-theme="dark"] body :is([aria-invalid="true"],.error,.error-message,.field-error,.invalid,[role="alert"],[data-state="error"],.error *,.error-message *,.field-error *,[class*="incorrect"],[class*="invalid"]) { color: var(--theme-error) !important; }
-html[data-theme="dark"] body :is(.incorrect,.is-incorrect,.error,.error-message,.field-error,[data-state="error"],[class*="is-incorrect"]) {
+html[data-theme="dark"] body :is([aria-invalid="true"],.error,.error-message,.field-error,.invalid,[role="alert"],[data-state="error"],.error *,.error-message *,.field-error *,[class*="incorrect"],[class*="invalid"],[class*="error"]) { color: var(--theme-error) !important; }
+html[data-theme="dark"] body :is(.incorrect,.is-incorrect,.error,.error-message,.field-error,[data-state="error"],[class*="is-incorrect"],[class*="error"]) {
   border-color: var(--theme-error-border) !important;
   background-color: var(--theme-error-bg) !important;
 }
 html[data-theme="dark"] body :is(.error,.error-message,.field-error,[role="alert"]) { background-color: var(--theme-error-bg) !important; }
-html[data-theme="dark"] body :is(.warning,[data-state="warning"],.warning *) { color: var(--theme-warning) !important; }
-html[data-theme="dark"] body :is(.warning,[data-state="warning"]) { background-color: var(--theme-warning-bg) !important; }
+html[data-theme="dark"] body :is(.warning,[data-state="warning"],.warning *,[class*="warning"],[class*="warning"] *) { color: var(--theme-warning) !important; }
+html[data-theme="dark"] body :is(.warning,[data-state="warning"],[class*="warning"]) { background-color: var(--theme-warning-bg) !important; }
+html[data-theme="dark"] body :is(.danger,.del-btn,.delete-button,.remove-button,[class*="remove"],[class*="delete"]) {
+  border-color: var(--theme-error-border) !important;
+  background-color: var(--theme-error-bg) !important;
+  color: var(--theme-error) !important;
+}
 html[data-theme="dark"] body :is(.success,.correct,.valid,[data-state="success"],[class*="correct"]),
 html[data-theme="dark"] body :is(.success,.correct,.valid,[data-state="success"],[class*="correct"]) * { color: var(--theme-badge-text) !important; }
 html[data-theme="dark"] body :focus-visible { outline-color: var(--theme-green) !important; }
