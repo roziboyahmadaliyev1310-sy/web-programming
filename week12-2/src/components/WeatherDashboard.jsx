@@ -164,6 +164,7 @@ export default function WeatherDashboard() {
             <label>Longitude<input inputMode="decimal" type="number" step="any" value={longitudeInput} onChange={event => setLongitudeInput(event.target.value)} /></label>
             <button className="button primary" type="submit">Get Weather</button>
           </form>
+          <p className="coordinates-in-use" role="status">Coordinates currently in use: {applied.latitude}, {applied.longitude}</p>
         </div>
         {notice && <p className="notice" role="status">{notice}</p>}
         {error && <p className="message error" role="alert">{error}</p>}
