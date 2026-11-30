@@ -15,7 +15,15 @@
     theme = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
-  function applyTheme(nextTheme, persist = false) {
+  let switchTimer = null;
+
+  function applyTheme(nextTheme, persist = false, animate = false) {
+    if (animate && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      const root = document.documentElement;
+      root.classList.add('theme-switching');
+      window.clearTimeout(switchTimer);
+      switchTimer = window.setTimeout(() => root.classList.remove('theme-switching'), 300);
+    }
     theme = nextTheme;
     document.documentElement.dataset.theme = theme;
     document.body?.classList.toggle('dark', theme === 'dark');
@@ -37,7 +45,6 @@
   }
 
   let button = null;
-  let positionFrame = null;
   document.documentElement.dataset.theme = theme;
   if (legacyTheme === 'light' || legacyTheme === 'dark') {
     try { localStorage.setItem(storageKey, legacyTheme); } catch { /* Ignore unavailable storage. */ }
@@ -54,58 +61,49 @@
     }
   }
 
-  function positionThemeToggle() {
-    if (!button || !document.body) return;
+  // Keep the fixed toggle clear of text and links: when content would run under the
+  // button, reserve just enough room on the right edge of the page for it.
+  const toggleClearance = 6;
 
-    const size = 46;
-    const gap = 14;
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
-    const corners = [
-      { name: 'top-right', top: gap, right: gap },
-      { name: 'top-left', top: gap, left: gap },
-      { name: 'bottom-right', bottom: gap, right: gap },
-      { name: 'bottom-left', bottom: gap, left: gap },
-    ];
-    const textTargets = [...document.body.querySelectorAll(
-      'a,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,li,label,span,strong,small,summary,dt,dd,blockquote,figcaption,td,th,legend,output,div,pre,code,[role="link"],[role="button"]',
-    )].filter((element) => {
-      if (element === button || button.contains(element) || !element.getClientRects().length) return false;
-      const isInteractive = element.matches('a,button,input,select,textarea,[role="link"],[role="button"]');
-      return isInteractive || (!element.children.length && element.textContent.trim().length > 0);
-    });
-
-    for (const corner of corners) {
-      const left = corner.left === undefined ? viewportWidth - size - gap : gap;
-      const top = corner.top === undefined ? viewportHeight - size - gap : gap;
-      let score = 0;
-      for (const element of textTargets) {
-        const rect = element.getBoundingClientRect();
-        const overlapWidth = Math.max(0, Math.min(left + size, rect.right) - Math.max(left, rect.left));
-        const overlapHeight = Math.max(0, Math.min(top + size, rect.bottom) - Math.max(top, rect.top));
-        if (!overlapWidth || !overlapHeight) continue;
-        score += overlapWidth * overlapHeight;
-        if (element.matches('a,button,input,select,textarea,[role="link"],[role="button"]')) score += 100000;
-      }
-      corner.score = score;
+  function contentRightEdge() {
+    const viewportWidth = document.documentElement.clientWidth;
+    let rightEdge = 0;
+    const include = (rect) => {
+      if (rect.width && rect.height && rect.left < viewportWidth) rightEdge = Math.max(rightEdge, Math.min(rect.right, viewportWidth));
+    };
+    const range = document.createRange();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const parent = node.parentElement;
+      if (!parent || !node.textContent.trim() || button.contains(parent)) continue;
+      range.selectNodeContents(node);
+      for (const rect of range.getClientRects()) include(rect);
     }
-
-    const preferredCorner = corners.find((corner) => corner.name === button.dataset.corner);
-    const corner = [...corners].sort((first, second) => first.score - second.score)[0];
-    const bestCorner = preferredCorner && preferredCorner.score === corner.score ? preferredCorner : corner;
-    button.dataset.corner = bestCorner.name;
-    button.style.setProperty('--theme-toggle-top', bestCorner.top === undefined ? 'auto' : `${bestCorner.top}px`);
-    button.style.setProperty('--theme-toggle-right', bestCorner.right === undefined ? 'auto' : `${bestCorner.right}px`);
-    button.style.setProperty('--theme-toggle-bottom', bestCorner.bottom === undefined ? 'auto' : `${bestCorner.bottom}px`);
-    button.style.setProperty('--theme-toggle-left', bestCorner.left === undefined ? 'auto' : `${bestCorner.left}px`);
+    for (const control of document.body.querySelectorAll('a,button,input,select,textarea,[role="button"],[role="link"]')) {
+      if (control === button || !control.getClientRects().length) continue;
+      if (getComputedStyle(control).visibility === 'hidden') continue;
+      include(control.getBoundingClientRect());
+    }
+    return rightEdge;
   }
 
-  function scheduleTogglePosition() {
-    if (positionFrame !== null) return;
-    positionFrame = window.requestAnimationFrame(() => {
-      positionFrame = null;
-      positionThemeToggle();
-    });
+  function reserveToggleSpace() {
+    if (!button || !document.body) return;
+    const root = document.documentElement;
+    root.style.removeProperty('padding-right');
+    const slotLeft = button.getBoundingClientRect().left - toggleClearance;
+    const fullSlot = Math.ceil(root.clientWidth - slotLeft);
+    let gutter = Math.ceil(contentRightEdge() - slotLeft);
+    if (gutter <= 0) return;
+    root.style.setProperty('padding-right', `${Math.min(gutter, fullSlot)}px`);
+    // Layouts that do not shrink evenly get the full slot width.
+    if (gutter < fullSlot && contentRightEdge() > slotLeft) root.style.setProperty('padding-right', `${fullSlot}px`);
+  }
+
+  let reserveTimer = null;
+  function scheduleReserveToggleSpace() {
+    window.clearTimeout(reserveTimer);
+    reserveTimer = window.setTimeout(reserveToggleSpace, 120);
   }
 
   function mountToggle() {
@@ -121,18 +119,17 @@
     }
 
     applyTheme(theme);
-    positionThemeToggle();
-    window.addEventListener('scroll', scheduleTogglePosition, { capture: true, passive: true });
-    window.addEventListener('resize', scheduleTogglePosition, { passive: true });
+    // The button stays in the top-right corner; reserve room for it once the page
+    // has laid out, and again on resize or when the page renders new content.
+    reserveToggleSpace();
+    window.addEventListener('load', reserveToggleSpace, { once: true });
+    window.addEventListener('resize', scheduleReserveToggleSpace, { passive: true });
     if (window.MutationObserver) {
-      const observer = new window.MutationObserver((records) => {
-        if (records.some((record) => record.target !== button && !button.contains(record.target))) {
-          scheduleTogglePosition();
-        }
-      });
-      observer.observe(document.body, { subtree: true, childList: true, characterData: true });
+      new window.MutationObserver((records) => {
+        if (records.some((record) => !button.contains(record.target))) scheduleReserveToggleSpace();
+      }).observe(document.body, { subtree: true, childList: true, characterData: true });
     }
-    button.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark', true));
+    button.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark', true, true));
   }
 
   if (document.readyState === 'loading') {
@@ -143,7 +140,7 @@
 
   window.addEventListener('storage', (event) => {
     if (event.key === storageKey && (event.newValue === 'light' || event.newValue === 'dark')) {
-      applyTheme(event.newValue);
+      applyTheme(event.newValue, false, true);
     }
   });
 })();

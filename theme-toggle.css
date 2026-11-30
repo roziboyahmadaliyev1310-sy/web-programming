@@ -47,7 +47,14 @@ html[data-theme="dark"] {
   --theme-warning: #FCD34D;
   --theme-warning-bg: #392D16;
 }
-* { transition-duration: 160ms; transition-timing-function: ease; }
+/* Fade only colors, and only while the theme is switching (Week 12_2 style).
+   Lesson animations and layout are never animated by the theme. */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, fill 220ms ease, stroke 220ms ease, box-shadow 220ms ease !important;
+}
+html.theme-switching body { transition: background-color 220ms ease, color 220ms ease !important; }
 
 .global-theme-toggle {
   position: fixed;
@@ -79,6 +86,10 @@ html[data-theme="dark"] body {
   background: var(--theme-page) !important;
   background-image: none !important;
   color: var(--theme-text) !important;
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] body * {
+  border-color: var(--theme-border) !important;
 }
 html[data-theme="dark"] body :is(h1,h2,h3,h4,h5,h6):not(.swatch-code) {
   color: var(--theme-text) !important;
@@ -152,32 +163,32 @@ html[data-theme="dark"] body :is([aria-selected="true"],[aria-pressed="true"],.a
   color: var(--theme-badge-text) !important;
 }
 /* Preserve the deliberate yellow control in the Week 4 dark-mode lesson. */
-html[data-theme="dark"] body .profile-card.dark #toggle-btn {
+html[data-theme="dark"] body #card.profile-card.dark #toggle-btn {
   border-color: #F7DF1E !important;
   background-color: #F7DF1E !important;
   color: #3A3000 !important;
 }
-html[data-theme="dark"] body .profile-card:not(.dark) #toggle-btn {
+html[data-theme="dark"] body #card.profile-card:not(.dark) #toggle-btn {
   border-color: #c8d4f0 !important;
   background-color: #e8eefa !important;
   color: #1a2340 !important;
 }
-html[data-theme="dark"] body .profile-card {
+html[data-theme="dark"] body #card.profile-card {
   border-color: #c8d4f0 !important;
   background-color: #fff !important;
   color: #1a2340 !important;
 }
-html[data-theme="dark"] body .profile-card.dark {
+html[data-theme="dark"] body #card.profile-card.dark {
   border-color: #3a4a70 !important;
   background-color: #1a2340 !important;
   color: #fff !important;
 }
-html[data-theme="dark"] body .profile-card :is(h1,h2,h3,p,span,strong,small) { color: #1a2340 !important; }
-html[data-theme="dark"] body .profile-card.dark :is(h1,h2,h3,p,span,strong,small) { color: #fff !important; }
-html[data-theme="dark"] body .profile-card .role { color: #5a6a8a !important; }
-html[data-theme="dark"] body .profile-card.dark .role { color: #c8d4f0 !important; }
-html[data-theme="dark"] body .profile-card .eyebrow { background: transparent !important; color: #1a56db !important; }
-html[data-theme="dark"] body .profile-card.dark .eyebrow { color: #1a56db !important; }
+html[data-theme="dark"] body #card.profile-card :is(h1,h2,h3,p,span,strong,small) { color: #1a2340 !important; }
+html[data-theme="dark"] body #card.profile-card.dark :is(h1,h2,h3,p,span,strong,small) { color: #fff !important; }
+html[data-theme="dark"] body #card.profile-card .role { color: #5a6a8a !important; }
+html[data-theme="dark"] body #card.profile-card.dark .role { color: #c8d4f0 !important; }
+html[data-theme="dark"] body #card.profile-card .eyebrow { background: transparent !important; color: #1a56db !important; }
+html[data-theme="dark"] body #card.profile-card.dark .eyebrow { color: #1a56db !important; }
 html[data-theme="dark"] body :is(button:disabled,[aria-disabled="true"]) { opacity: .65; }
 html[data-theme="dark"] body :is(.badge,.pill,.tag,.chip,.skill,.number,.eyebrow,.hero-count,.header-mark,.step-label span,.upload-icon,[class*="badge"],[class*="pill"],[class*="tag"],[class*="chip"],[class*="number"],[class*="status"],[class*="success"]) {
   border-color: var(--theme-border) !important;
@@ -288,6 +299,28 @@ html[data-theme] body > main > nav { background: transparent !important; backgro
 /* The dark surface rule above outranks those two, so dark mode needs an ID-weight :not() to win. */
 html[data-theme="dark"] body > main > nav:not(#theme-no-id),
 html[data-theme="dark"] body > main > nav > .course-card:not(#theme-no-id) { background: transparent !important; background-image: none !important; }
+
+/* Dark mode: specific light surfaces that lost their dark background when broad selectors were removed. */
+html[data-theme="dark"] body :is(a.home-link, a.back, nav.topbar > a, .button-row > a.button:not(.primary), .actions > a:not(.secondary), main.card > a) {
+  background-color: var(--theme-card) !important;
+  background-image: none !important;
+}
+html[data-theme="dark"] body :is(body > .box, .wrap > .box, .box.p1, .box.p2, .box.p3, .box.m0, .box.m20, .box.center, .centered-box, span.block, .grid > .item, p.note, body > .note, #hero-banner, .sticky-header, .progress-track) {
+  background-color: var(--theme-demo) !important;
+  background-image: none !important;
+}
+html[data-theme="dark"] body :is(p.note, body > .note) strong { color: var(--theme-text) !important; }
+html[data-theme="dark"] body :is(a, button):is([class*="primary"], .button.live) {
+  background-image: none !important;
+  color: var(--theme-button-text) !important;
+}
+html[data-theme="dark"] body #search-button,
+html[data-theme="dark"] body :is(.badge, [class*="badge"]) { background-image: none !important; }
+html[data-theme="dark"] body main > footer { color: var(--theme-secondary) !important; }
+html[data-theme="dark"] body :is(.score, .orbit) { color: var(--theme-green) !important; }
+/* Week 3 colour lessons: the white example cards lost to the dark surface rule, leaving dark text on dark. */
+html[data-theme="dark"] body.lesson-color:not(#theme-no-id) :is(.card, .theme-box) { background: var(--card, #fff) !important; }
+html[data-theme="dark"] body.lesson-color:not(#theme-no-id) .card [class*="content"] { background: transparent !important; }
 
 /* Keep the Week 3 color and CSS variable lessons faithful to their examples in both themes. */
 html[data-theme] body.lesson-color .theme-box { background: #fff !important; }
