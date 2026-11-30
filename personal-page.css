@@ -1,6 +1,8 @@
 .profile-about { display: block; padding: 20px 22px; }
 .about-summary { display: flex; align-items: flex-start; gap: 18px; }
 .profile-avatar { overflow: hidden; }
+html[data-theme="light"] body #profile-root .about-avatar.profile-avatar { background-color: #19723A !important; color: #FFFFFF !important; }
+html[data-theme="dark"] body #profile-root .about-avatar.profile-avatar { background-color: #5FE397 !important; color: #07210F !important; }
 .profile-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .about-copy { flex: 1; min-width: 0; }
 .about-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 7px; }
