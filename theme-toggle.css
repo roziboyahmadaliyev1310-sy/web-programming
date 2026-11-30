@@ -50,14 +50,18 @@ html[data-theme="dark"] {
 * { transition-duration: 160ms; transition-timing-function: ease; }
 
 .global-theme-toggle {
-  position: relative;
-  z-index: 2;
+  position: fixed;
+  z-index: 99999;
+  top: var(--theme-toggle-top, 14px);
+  right: var(--theme-toggle-right, 14px);
+  bottom: var(--theme-toggle-bottom, auto);
+  left: var(--theme-toggle-left, auto);
   display: grid;
   width: 46px;
   height: 46px;
   place-items: center;
   padding: 0;
-  margin: 14px 14px 0 auto;
+  margin: 0;
   border: 1px solid var(--theme-border);
   border-radius: 50%;
   background: var(--theme-demo);
@@ -231,12 +235,16 @@ html[data-theme="light"] body :is(.warning,[data-state="warning"],[class*="warni
 html[data-theme="light"] body :focus-visible { outline-color: var(--theme-green) !important; }
 html[data-theme="light"] .global-theme-toggle { border-color: var(--theme-border) !important; background: var(--theme-demo) !important; color: var(--theme-green) !important; }
 html[data-theme] body .global-theme-toggle {
-  position: relative !important;
-  z-index: 2 !important;
+  position: fixed !important;
+  z-index: 99999 !important;
+  top: var(--theme-toggle-top, 14px) !important;
+  right: var(--theme-toggle-right, 14px) !important;
+  bottom: var(--theme-toggle-bottom, auto) !important;
+  left: var(--theme-toggle-left, auto) !important;
   width: 46px !important;
   height: 46px !important;
   padding: 0 !important;
-  margin: 14px 14px 0 auto !important;
+  margin: 0 !important;
   border: 1px solid var(--theme-border) !important;
   border-radius: 50% !important;
   background: var(--theme-demo) !important;
@@ -258,7 +266,7 @@ html[data-theme] body .global-theme-toggle:focus-visible {
 html[data-theme] body :is([class*="strip"],li,[role="tab"],li a) { background-color: transparent !important; background-image: none !important; }
 html[data-theme="dark"] body :is([aria-selected="true"], [aria-pressed="true"], .active, .selected, .is-active, .is-selected, [role="tab"].active) { background-color: var(--theme-badge-bg) !important; color: var(--theme-badge-text) !important; border-color: var(--theme-green) !important; }
 html[data-theme="light"] body :is([aria-selected="true"], [aria-pressed="true"], .active, .selected, .is-active, .is-selected, [role="tab"].active) { background-color: #d9f3e2 !important; color: #145c37 !important; border-color: #16834b !important; }
-html[data-theme] body .global-theme-toggle { position: relative !important; }
+html[data-theme] body .global-theme-toggle { position: fixed !important; }
 
 /* The Week 3 color exercises teach these named color samples. */
 html[data-theme] body.lesson-color .red { color: red !important; }
@@ -277,6 +285,9 @@ html[data-theme] body.lesson-color .box.d { background-color: rgba(0, 0, 0, .45)
 /* The main page card wrappers are layout only; tinting them created visible side strips. */
 html[data-theme] body nav .course-card { background: transparent !important; background-image: none !important; }
 html[data-theme] body > main > nav { background: transparent !important; background-image: none !important; }
+/* The dark surface rule above outranks those two, so dark mode needs an ID-weight :not() to win. */
+html[data-theme="dark"] body > main > nav:not(#theme-no-id),
+html[data-theme="dark"] body > main > nav > .course-card:not(#theme-no-id) { background: transparent !important; background-image: none !important; }
 
 /* Keep the Week 3 color and CSS variable lessons faithful to their examples in both themes. */
 html[data-theme] body.lesson-color .theme-box { background: #fff !important; }
@@ -289,3 +300,15 @@ html[data-theme] body.lesson-color .nav { background: var(--primary) !important;
 html[data-theme] body.lesson-color .hero { background: linear-gradient(135deg, var(--primary), var(--accent)) !important; color: #fff !important; }
 html[data-theme] body.lesson-color .hero :is(h1,h2,h3,h4,h5,h6,p,span,strong) { color: #fff !important; }
 html[data-theme] body.lesson-color .badge { background: #ccfbf1 !important; color: var(--primary) !important; }
+
+html[data-theme="dark"] body nav a.course-link {
+  background: var(--theme-card) !important;
+  border-color: var(--theme-border) !important;
+}
+html[data-theme="dark"] body nav a.course-link:is(:hover, :focus-visible) {
+  background: var(--theme-demo) !important;
+  border-color: var(--theme-green) !important;
+}
+html[data-theme="dark"] body nav a.course-link:not(.group-project-link)::after {
+  color: var(--theme-green) !important;
+}
