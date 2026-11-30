@@ -130,8 +130,8 @@ function App() {
 
       <section className="project-links" aria-label="Project links">
         <p className="eyebrow">PROJECT LINKS</p>
-        <a className="link-status" href="https://github.com/roziboyahmadaliyev1310-sy/web-programming/tree/main/week11-2" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a className="link-status" href="https://roziboyahmadaliyev1310-sy.github.io/web-programming/week11-2/dist/index.html" target="_blank" rel="noopener noreferrer">Live app</a>
+        <a className="link-status" href="https://github.com/roziboyahmadaliyev1310-sy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a className="link-status" href="https://roziboyahmadaliyev1310-sy.github.io/test/" target="_blank" rel="noopener noreferrer">Live app</a>
       </section>
 
       <footer className="page-footer">
