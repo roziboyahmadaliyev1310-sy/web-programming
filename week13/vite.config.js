@@ -11,8 +11,12 @@ export default defineConfig({
       transformIndexHtml: {
         order: 'post',
         handler(html) {
-          if (html.includes('../theme-toggle.css')) return html
-          return html.replace('</head>', '  <link rel="stylesheet" href="../theme-toggle.css">\n</head>')
+          const withTheme = html.includes('../theme-toggle.css')
+            ? html
+            : html.replace('</head>', '  <link rel="stylesheet" href="../theme-toggle.css">\n</head>')
+          return withTheme
+            .replaceAll('../theme-toggle.css', '../../theme-toggle.css')
+            .replaceAll('../theme-toggle.js', '../../theme-toggle.js')
         },
       },
     },

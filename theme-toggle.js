@@ -59,7 +59,7 @@
       button = document.createElement('button');
       button.type = 'button';
       button.className = 'global-theme-toggle';
-      document.body.append(button);
+      document.body.prepend(button);
     } else {
       button.classList.add('global-theme-toggle');
       button.type = 'button';

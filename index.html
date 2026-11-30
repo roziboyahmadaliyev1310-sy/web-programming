@@ -306,15 +306,19 @@
     }
 
     nav a.group-project-link::after {
+      position: absolute;
+      top: 50%;
+      right: 16px;
       display: grid;
       width: 42px;
       height: 42px;
       place-items: center;
-      margin-top: -39px;
+      margin: 0;
       border-radius: 50%;
       background: var(--accent-strong);
       color: #f3ffd9;
       font-size: 1.5rem;
+      transform: translateY(-50%);
       transition: transform 160ms ease, background-color 160ms ease;
     }
 
@@ -328,7 +332,7 @@
     }
 
     nav a.group-project-link:hover::after,
-    nav a.group-project-link:focus-visible::after { transform: translateX(3px); background: var(--accent); }
+    nav a.group-project-link:focus-visible::after { transform: translate(3px, -50%); background: var(--accent); }
 
     .project-kicker {
       color: var(--accent-strong);

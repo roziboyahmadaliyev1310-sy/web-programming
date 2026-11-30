@@ -50,15 +50,14 @@ html[data-theme="dark"] {
 * { transition-duration: 160ms; transition-timing-function: ease; }
 
 .global-theme-toggle {
-  position: fixed;
-  z-index: 99999;
-  top: 14px;
-  right: 14px;
+  position: relative;
+  z-index: 2;
   display: grid;
   width: 46px;
   height: 46px;
   place-items: center;
   padding: 0;
+  margin: 14px 14px 0 auto;
   border: 1px solid var(--theme-border);
   border-radius: 50%;
   background: var(--theme-demo);
@@ -77,10 +76,6 @@ html[data-theme="dark"] body {
   background-image: none !important;
   color: var(--theme-text) !important;
 }
-html[data-theme="dark"] body,
-html[data-theme="dark"] body * {
-  border-color: var(--theme-border) !important;
-}
 html[data-theme="dark"] body :is(h1,h2,h3,h4,h5,h6):not(.swatch-code) {
   color: var(--theme-text) !important;
 }
@@ -98,12 +93,12 @@ html[data-theme="dark"] body a { color: var(--theme-green) !important; }
 
 /* Surfaces, including cards made with divs and inline light backgrounds. */
 html[data-theme="dark"] body :is(header,footer,section,article,aside,nav,form,fieldset,table,details,pre,code,blockquote,
-  [class*="card"],[class*="panel"],[class*="surface"],[class*="tile"],[class*="modal"],[class*="container"],[class*="box"],
-  [class*="strip"],[class*="form"],[class*="task"],[class*="quiz"],[class*="content"],[class*="result"],[class*="output"],
-  [class*="lesson"],[class*="example"],[class*="row"],[class*="item"],[class*="hero"],[class*="about"],[class*="shell"],[class*="wrap"],.page,.section,
-  [class*="workspace"],[class*="sidebar"],[class*="link"],[class*="profile"],[class*="stat"],[class*="tool"],[class*="notice"],[class*="message"],li,
+  [class*="card"],[class*="panel"],[class*="surface"],[class*="tile"],[class*="modal"],[class*="container"],
+  [class*="form"],[class*="task"],[class*="quiz"],[class*="content"],[class*="result"],[class*="output"],
+  [class*="lesson"],[class*="example"],[class*="hero"],[class*="about"],[class*="shell"],[class*="wrap"],.page,.section,
+  [class*="workspace"],[class*="sidebar"],[class*="profile"],[class*="stat"],[class*="tool"],[class*="notice"],[class*="message"],
   [class*="notification-list"],[class*="notification-item"],[class*="notification-panel"],[class*="embed"],[class*="orbit"],[class*="tabs"],[class*="bubble"],[class*="log"],.student,.student-item,.student-card,iframe,
-  [role="tab"],[role="dialog"],[role="listbox"],[role="option"],[role="menu"],[role="menuitem"],li a):not([class*="swatch"]):not([class*="color-demo"]):not([class*="color-block"]):not([class*="color-box"]) {
+  [role="dialog"],[role="listbox"],[role="option"],[role="menu"],[role="menuitem"]):not([class*="swatch"]):not([class*="color-demo"]):not([class*="color-block"]):not([class*="color-box"]) {
   background-color: var(--theme-card) !important;
   background-image: none !important;
 }
@@ -114,7 +109,7 @@ html[data-theme="dark"] body main {
   background-color: var(--theme-page) !important;
   background-image: none !important;
 }
-html[data-theme="dark"] body :is(.theme-box,.quote,.empty-state,.drop-zone,.choice-content,.screen-sparkle,.preview-empty,.code-wrap,.upload-icon) {
+html[data-theme="dark"] body :is(.quote,.empty-state,.drop-zone,.choice-content,.screen-sparkle,.preview-empty,.code-wrap,.upload-icon) {
   background-color: var(--theme-demo) !important;
 }
 html[data-theme="dark"] body :is(pre,code) {
@@ -217,15 +212,14 @@ html[data-theme="dark"] .global-theme-toggle:focus-visible { outline-color: var(
 
 /* Shared Week 12 style light theme for every Web Programming exercise page. */
 html[data-theme="light"] body { color-scheme: light; background: var(--theme-page) !important; background-image: none !important; color: var(--theme-text) !important; }
-html[data-theme="light"] body, html[data-theme="light"] body * { border-color: var(--theme-border) !important; }
 html[data-theme="light"] body :is(h1,h2,h3,h4,h5,h6):not(.swatch-code) { color: var(--theme-text) !important; }
 html[data-theme="light"] body :is(a,.heading,.title,.accent,.accent-text,.kicker,.eyebrow,.number,.large-number):not(.swatch-code) { color: var(--theme-green) !important; }
 html[data-theme="light"] body :is(p,li,label,small,strong,em,span,td,th,dt,dd,summary,blockquote,figcaption,legend,output):not(.swatch-code) { color: var(--theme-text) !important; }
 html[data-theme="light"] body small, html[data-theme="light"] body :is(.muted,.secondary,.subtitle,.description,.helper-text,.hint,.caption,.meta,.supporting-text,.intro,.lede,[class*="description"],[class*="detail"],[class*="hint"],[class*="note"],[class*="muted"]):not(.swatch-code) { color: var(--theme-secondary) !important; }
 html[data-theme="light"] body a { color: var(--theme-green) !important; }
-html[data-theme="light"] body :is(header,footer,section,article,aside,nav,form,fieldset,table,details,pre,code,blockquote,[class*="card"],[class*="panel"],[class*="surface"],[class*="tile"],[class*="modal"],[class*="container"],[class*="box"],[class*="task"],[class*="quiz"],[class*="content"],[class*="result"],[class*="output"],[class*="lesson"],[class*="example"],[class*="row"],[class*="item"],[class*="hero"],[class*="about"],[class*="shell"],[class*="wrap"],.page,.section,[class*="workspace"],[class*="sidebar"],[class*="profile"],[class*="stat"],[class*="tool"],[class*="notice"],[class*="message"],[class*="notification"],[class*="embed"],[class*="tabs"],[class*="bubble"],[class*="log"],.student,.student-item,.student-card,iframe,[role="tab"],[role="dialog"],[role="listbox"],[role="option"],[role="menu"],[role="menuitem"],li a):not([class*="swatch"]):not([class*="color-demo"]):not([class*="color-block"]):not([class*="color-box"]) { background-color: var(--theme-card) !important; background-image: none !important; }
+html[data-theme="light"] body :is(header,footer,section,article,aside,nav,form,fieldset,table,details,pre,code,blockquote,[class*="card"],[class*="panel"],[class*="surface"],[class*="tile"],[class*="modal"],[class*="container"],[class*="task"],[class*="quiz"],[class*="content"],[class*="result"],[class*="output"],[class*="lesson"],[class*="example"],[class*="hero"],[class*="about"],[class*="shell"],[class*="wrap"],.page,.section,[class*="workspace"],[class*="sidebar"],[class*="profile"],[class*="stat"],[class*="tool"],[class*="notice"],[class*="message"],[class*="notification"],[class*="embed"],[class*="tabs"],[class*="bubble"],[class*="log"],.student,.student-item,.student-card,iframe,[role="dialog"],[role="listbox"],[role="option"],[role="menu"],[role="menuitem"]):not([class*="swatch"]):not([class*="color-demo"]):not([class*="color-block"]):not([class*="color-box"]) { background-color: var(--theme-card) !important; background-image: none !important; }
 html[data-theme="light"] body main { background: var(--theme-page) !important; }
-html[data-theme="light"] body :is(.demo,.demo-box,.demo-panel,.demo-item,.demo-output,.preview,.live-preview,.code-example,.example-box,.output-box,.border-box,#output,#math-output,.theme-box,.quote,.empty-state,.drop-zone,.choice-content,.code-wrap) { background-color: var(--theme-demo) !important; }
+html[data-theme="light"] body :is(.demo,.demo-box,.demo-panel,.demo-item,.demo-output,.preview,.live-preview,.code-example,.example-box,.output-box,.border-box,#output,#math-output,.quote,.empty-state,.drop-zone,.choice-content,.code-wrap) { background-color: var(--theme-demo) !important; }
 html[data-theme="light"] body :is(pre,code) { background: var(--theme-code-bg) !important; color: var(--theme-code-text) !important; }
 html[data-theme="light"] body :is(input,select,textarea,[contenteditable="true"]) { border-color: var(--theme-control-border) !important; background: var(--theme-input) !important; color: var(--theme-text) !important; }
 html[data-theme="light"] body :is(input,textarea)::placeholder { color: var(--theme-secondary) !important; opacity: 1; }
@@ -237,13 +231,12 @@ html[data-theme="light"] body :is(.warning,[data-state="warning"],[class*="warni
 html[data-theme="light"] body :focus-visible { outline-color: var(--theme-green) !important; }
 html[data-theme="light"] .global-theme-toggle { border-color: var(--theme-border) !important; background: var(--theme-demo) !important; color: var(--theme-green) !important; }
 html[data-theme] body .global-theme-toggle {
-  position: fixed !important;
-  z-index: 99999 !important;
-  top: 14px !important;
-  right: 14px !important;
+  position: relative !important;
+  z-index: 2 !important;
   width: 46px !important;
   height: 46px !important;
   padding: 0 !important;
+  margin: 14px 14px 0 auto !important;
   border: 1px solid var(--theme-border) !important;
   border-radius: 50% !important;
   background: var(--theme-demo) !important;
@@ -260,3 +253,39 @@ html[data-theme] body .global-theme-toggle:focus-visible {
   outline: 3px solid var(--theme-green) !important;
   outline-offset: 3px !important;
 }
+
+/* Keep small status bars and tab navigation from inheriting blanket card surfaces. */
+html[data-theme] body :is([class*="strip"],li,[role="tab"],li a) { background-color: transparent !important; background-image: none !important; }
+html[data-theme="dark"] body :is([aria-selected="true"], [aria-pressed="true"], .active, .selected, .is-active, .is-selected, [role="tab"].active) { background-color: var(--theme-badge-bg) !important; color: var(--theme-badge-text) !important; border-color: var(--theme-green) !important; }
+html[data-theme="light"] body :is([aria-selected="true"], [aria-pressed="true"], .active, .selected, .is-active, .is-selected, [role="tab"].active) { background-color: #d9f3e2 !important; color: #145c37 !important; border-color: #16834b !important; }
+html[data-theme] body .global-theme-toggle { position: relative !important; }
+
+/* The Week 3 color exercises teach these named color samples. */
+html[data-theme] body.lesson-color .red { color: red !important; }
+html[data-theme] body.lesson-color .green { color: green !important; }
+html[data-theme] body.lesson-color .blue { color: blue !important; }
+html[data-theme] body.lesson-color .purple { color: #7c3aed !important; }
+html[data-theme] body.lesson-color .banner.green { background-color: #dcfce7 !important; color: #166534 !important; }
+html[data-theme] body.lesson-color .banner.amber { background-color: #fef3c7 !important; color: #92400e !important; }
+html[data-theme] body.lesson-color .banner.dark { background-color: #1f2937 !important; color: #fff !important; }
+
+html[data-theme] body.lesson-color .box.a { background-color: rgb(255, 0, 0) !important; color: #fff !important; }
+html[data-theme] body.lesson-color .box.b { background-color: rgb(21, 128, 61) !important; color: #fff !important; }
+html[data-theme] body.lesson-color .box.c { background-color: rgb(29, 78, 216) !important; color: #fff !important; }
+html[data-theme] body.lesson-color .box.d { background-color: rgba(0, 0, 0, .45) !important; color: #fff !important; }
+
+/* The main page card wrappers are layout only; tinting them created visible side strips. */
+html[data-theme] body nav .course-card { background: transparent !important; background-image: none !important; }
+html[data-theme] body > main > nav { background: transparent !important; background-image: none !important; }
+
+/* Keep the Week 3 color and CSS variable lessons faithful to their examples in both themes. */
+html[data-theme] body.lesson-color .theme-box { background: #fff !important; }
+html[data-theme] body.lesson-color .theme-box :is(h1,h2,h3,h4,h5,h6,p,span,strong,small) { color: var(--dark, #1f2937) !important; }
+html[data-theme] body.lesson-color .theme-box .button { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; }
+html[data-theme] body.lesson-color .card { background: var(--card, #fff) !important; background-image: none !important; }
+html[data-theme] body.lesson-color .card :is(h1,h2,h3,h4,h5,h6,p,span,strong,small) { color: var(--text, #1f2937) !important; }
+html[data-theme] body.lesson-color .card button { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; }
+html[data-theme] body.lesson-color .nav { background: var(--primary) !important; color: #fff !important; }
+html[data-theme] body.lesson-color .hero { background: linear-gradient(135deg, var(--primary), var(--accent)) !important; color: #fff !important; }
+html[data-theme] body.lesson-color .hero :is(h1,h2,h3,h4,h5,h6,p,span,strong) { color: #fff !important; }
+html[data-theme] body.lesson-color .badge { background: #ccfbf1 !important; color: var(--primary) !important; }
