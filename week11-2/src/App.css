@@ -1004,6 +1004,34 @@
   font-size: 0.82rem;
 }
 
+.project-links a.link-status,
+.portfolio-project-links a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.project-links a.link-status:hover,
+.portfolio-project-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.portfolio-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.portfolio-project-links a {
+  padding: 6px 10px;
+  border: 1px solid #34465e;
+  border-radius: 999px;
+  color: #c3d0e3;
+  font-size: 0.82rem;
+}
+
 .coming-soon {
   gap: 10px;
 }

@@ -40,7 +40,7 @@ function Task4() {
             <p className="eyebrow">FEATURED WORK</p>
             <h3>{selected.id === 'portfolio' ? 'Ruziboy’s Portfolio' : selected.label}</h3>
             <p>{selected.id === 'portfolio' ? 'My personal portfolio, featuring my projects and profile.' : selected.description}</p>
-            {selected.id === 'portfolio' && <p className="link-status">GitHub: Not added yet · Live app: Not added yet</p>}
+            {selected.id === 'portfolio' && <p className="portfolio-project-links"><a href="https://github.com/roziboyahmadaliyev1310-sy/web-programming/tree/main/week11-2" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://roziboyahmadaliyev1310-sy.github.io/web-programming/week11-2/dist/index.html" target="_blank" rel="noopener noreferrer">Live app</a></p>}
           </div>
         </article>
       </div>

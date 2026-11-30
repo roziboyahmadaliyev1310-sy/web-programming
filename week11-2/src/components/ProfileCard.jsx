@@ -1,4 +1,4 @@
-const defaultAvatar = '/default-avatar.svg'
+const defaultAvatar = './default-avatar.svg'
 
 function ProfileCard({ name, role, email, avatarUrl = defaultAvatar }) {
   const imageUrl = avatarUrl || defaultAvatar

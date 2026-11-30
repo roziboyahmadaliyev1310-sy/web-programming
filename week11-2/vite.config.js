@@ -14,8 +14,12 @@ export default defineConfig({
       transformIndexHtml: {
         order: 'post',
         handler(html) {
-          if (html.includes('../theme-toggle.css')) return html
-          return html.replace('</head>', '  <link rel="stylesheet" href="../theme-toggle.css">\n</head>')
+          const css = '<link rel="stylesheet" href="../../theme-toggle.css">'
+          const script = '<script src="../../theme-toggle.js"></script>'
+          html = html
+            .replace(/\s*<link rel="stylesheet" href="(?:\.\.\/)+theme-toggle\.css">/g, '')
+            .replace(/\s*<script src="(?:\.\.\/)+theme-toggle\.js"><\/script>/g, '')
+          return html.replace('</head>', `  ${css}\n  ${script}\n</head>`)
         },
       },
     },
