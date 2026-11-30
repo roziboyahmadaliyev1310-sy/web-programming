@@ -94,8 +94,11 @@ async function downloadFolder(folder, button) {
   }
 }
 
-document.querySelectorAll('.download-button').forEach((button) => {
-  button.addEventListener('click', async () => {
+// Event delegation: React renders the course cards, so listen on the document instead of each button.
+document.addEventListener('click', async (event) => {
+  const button = event.target.closest?.('.download-button[data-folder]');
+  if (!button || button.disabled) return;
+  {
     try {
       await downloadFolder(button.dataset.folder, button);
     } catch (error) {
@@ -104,5 +107,5 @@ document.querySelectorAll('.download-button').forEach((button) => {
         ? `Download failed: ${error.message}`
         : 'Download failed. Please try again.';
     }
-  });
+  }
 });

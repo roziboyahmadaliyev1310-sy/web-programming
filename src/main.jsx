@@ -1,9 +1,15 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { ContactForm, ProfileEditor } from './personal-page.jsx';
+import { CourseExplorer } from './components/CourseExplorer.jsx';
 
-const profileRoot = document.getElementById('profile-root');
-const contactRoot = document.getElementById('contact-root');
+const roots = [
+  ['profile-root', <ProfileEditor />],
+  ['courses-root', <CourseExplorer />],
+  ['contact-root', <ContactForm />],
+];
 
-if (profileRoot) createRoot(profileRoot).render(<ProfileEditor />);
-if (contactRoot) createRoot(contactRoot).render(<ContactForm />);
+for (const [id, element] of roots) {
+  const container = document.getElementById(id);
+  if (container) createRoot(container).render(<React.StrictMode>{element}</React.StrictMode>);
+}

@@ -295,9 +295,12 @@ html[data-theme] body.lesson-color .box.d { background-color: rgba(0, 0, 0, .45)
 
 /* The main page card wrappers are layout only; tinting them created visible side strips. */
 html[data-theme] body nav .course-card { background: transparent !important; background-image: none !important; }
-html[data-theme] body > main > nav { background: transparent !important; background-image: none !important; }
+html[data-theme] body > main > nav,
+html[data-theme] body #courses-root > nav { background: transparent !important; background-image: none !important; }
 /* The dark surface rule above outranks those two, so dark mode needs an ID-weight :not() to win. */
 html[data-theme="dark"] body > main > nav:not(#theme-no-id),
+html[data-theme="dark"] body #courses-root > nav,
+html[data-theme="dark"] body #courses-root > nav > .course-card,
 html[data-theme="dark"] body > main > nav > .course-card:not(#theme-no-id) { background: transparent !important; background-image: none !important; }
 
 /* Dark mode: specific light surfaces that lost their dark background when broad selectors were removed. */

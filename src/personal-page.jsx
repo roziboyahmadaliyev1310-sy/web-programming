@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const PROFILE_KEY = 'ruziboy-learning-space-profile';
 const DEFAULT_PROFILE = {
@@ -28,6 +28,68 @@ function firstInitial(name) {
   return name.trim().charAt(0).toUpperCase() || 'R';
 }
 
+// Reusable labelled field: the label, error and note come in as props, the control as children.
+export function FormField({ id, label, required = false, error, note, className = 'profile-field', errorClass = 'profile-error', children }) {
+  return <div className={className}>
+    <label htmlFor={id}>{label} {required && <span aria-hidden="true">*</span>}</label>
+    {children}
+    {note}
+    {error && <span className={errorClass} id={`${id}-error`} role="alert">{error}</span>}
+  </div>;
+}
+
+function SkillTags({ skills, label, onRemove }) {
+  if (skills.length === 0) return null;
+  return <ul className={`profile-tags${onRemove ? ' editable-tags' : ''}`} aria-label={label}>
+    {skills.map(skill => <li key={skill}>{skill}{onRemove && <button type="button" aria-label={`Remove ${skill}`} onClick={() => onRemove(skill)}>×</button>}</li>)}
+  </ul>;
+}
+
+// Owns its own input state and reports the new list to the parent through onChange (lifting state up).
+function SkillTagEditor({ skills, onChange }) {
+  const [skillInput, setSkillInput] = useState('');
+  const [skillError, setSkillError] = useState('');
+
+  function addSkill(event) {
+    if (event.key === 'Enter') event.preventDefault();
+    if (event.type !== 'click' && event.key !== 'Enter') return;
+    const skill = skillInput.trim();
+    if (!skill) return;
+    if (skills.some(item => item.toLowerCase() === skill.toLowerCase())) {
+      setSkillError('That skill is already on your list.');
+      return;
+    }
+    onChange([...skills, skill]);
+    setSkillInput('');
+    setSkillError('');
+  }
+
+  return <div className="profile-field">
+    <label htmlFor="profile-skill">Skill tags</label>
+    <div className="skill-entry"><input id="profile-skill" value={skillInput} onChange={event => { setSkillInput(event.target.value); setSkillError(''); }} onKeyDown={addSkill} placeholder="Type a skill and press Enter" /><button className="profile-edit-button" type="button" onClick={addSkill}>Add skill</button></div>
+    {skillError && <span className="profile-error" role="alert">{skillError}</span>}
+    <SkillTags skills={skills} label="Editable skill tags" onRemove={skill => { onChange(skills.filter(item => item !== skill)); setSkillError(''); }} />
+  </div>;
+}
+
+function ProfileSummary({ profile, photo, editing, message, onEdit }) {
+  return <div className="about-summary">
+    <div className="about-avatar profile-avatar" aria-hidden="true">
+      {photo ? <img src={photo} alt="" /> : firstInitial(profile.name)}
+    </div>
+    <div className="about-copy">
+      <div className="about-title-row">
+        <div><h2 id="about-heading">A little about me</h2><p className="profile-name">{profile.name}</p></div>
+        {!editing && <button className="profile-edit-button" type="button" onClick={onEdit}>Edit My Profile</button>}
+      </div>
+      <p>{profile.bio}</p>
+      {(profile.major || profile.year) && <p className="profile-study">{profile.major}{profile.year ? ` · Year ${profile.year}` : ''}</p>}
+      <SkillTags skills={profile.skills} label="Profile skills" />
+      {message && <p className="profile-save-message" role="status">{message}</p>}
+    </div>
+  </div>;
+}
+
 export function ProfileEditor() {
   const [profile, setProfile] = useState(loadProfile);
   const [draft, setDraft] = useState(profile);
@@ -35,11 +97,21 @@ export function ProfileEditor() {
   const [photoPreview, setPhotoPreview] = useState('');
   const [draftPhotoPreview, setDraftPhotoPreview] = useState('');
   const [photoError, setPhotoError] = useState('');
-  const [skillInput, setSkillInput] = useState('');
-  const [skillError, setSkillError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [saveMessage, setSaveMessage] = useState('');
   const fileInput = useRef(null);
+  const photoUrls = useRef(new Set());
+
+  // Release every photo preview URL when the component unmounts.
+  useEffect(() => {
+    const urls = photoUrls.current;
+    return () => urls.forEach(url => URL.revokeObjectURL(url));
+  }, []);
+
+  // Keep the browser tab title in sync with the saved profile name.
+  useEffect(() => {
+    document.title = `${profile.name} · Web Programming`;
+  }, [profile.name]);
 
   const errors = {
     name: draft.name.trim() ? '' : 'Enter your name.',
@@ -61,7 +133,6 @@ export function ProfileEditor() {
     setEditing(true);
     setSubmitted(false);
     setPhotoError('');
-    setSkillError('');
     setSaveMessage('');
   }
 
@@ -70,8 +141,6 @@ export function ProfileEditor() {
     setEditing(false);
     setSubmitted(false);
     setPhotoError('');
-    setSkillError('');
-    setSkillInput('');
     if (draftPhotoPreview && draftPhotoPreview !== photoPreview) URL.revokeObjectURL(draftPhotoPreview);
     setDraftPhotoPreview(photoPreview);
     if (fileInput.current) fileInput.current.value = '';
@@ -90,27 +159,10 @@ export function ProfileEditor() {
       return;
     }
     if (draftPhotoPreview && draftPhotoPreview !== photoPreview) URL.revokeObjectURL(draftPhotoPreview);
-    setDraftPhotoPreview(URL.createObjectURL(file));
+    const url = URL.createObjectURL(file);
+    photoUrls.current.add(url);
+    setDraftPhotoPreview(url);
     setPhotoError('');
-  }
-
-  function addSkill(event) {
-    if (event.key === 'Enter') event.preventDefault();
-    if (event.type !== 'click' && event.key !== 'Enter') return;
-    const skill = skillInput.trim();
-    if (!skill) return;
-    if (draft.skills.some(item => item.toLowerCase() === skill.toLowerCase())) {
-      setSkillError('That skill is already on your list.');
-      return;
-    }
-    setDraft(current => ({ ...current, skills: [...current.skills, skill] }));
-    setSkillInput('');
-    setSkillError('');
-  }
-
-  function removeSkill(skillToRemove) {
-    setDraft(current => ({ ...current, skills: current.skills.filter(skill => skill !== skillToRemove) }));
-    setSkillError('');
   }
 
   function saveProfile(event) {
@@ -133,37 +185,19 @@ export function ProfileEditor() {
   }
 
   return <section className={`about profile-about${editing ? ' is-editing' : ''}`} aria-labelledby="about-heading">
-    <div className="about-summary">
-      <div className="about-avatar profile-avatar" aria-hidden="true">
-        {(editing ? draftPhotoPreview : photoPreview) ? <img src={editing ? draftPhotoPreview : photoPreview} alt="" /> : firstInitial(profile.name)}
-      </div>
-      <div className="about-copy">
-        <div className="about-title-row">
-          <div><h2 id="about-heading">A little about me</h2><p className="profile-name">{profile.name}</p></div>
-          {!editing && <button className="profile-edit-button" type="button" onClick={beginEdit}>Edit My Profile</button>}
-        </div>
-        <p>{profile.bio}</p>
-        {(profile.major || profile.year) && <p className="profile-study">{profile.major}{profile.year ? ` · Year ${profile.year}` : ''}</p>}
-        {profile.skills.length > 0 && <ul className="profile-tags" aria-label="Profile skills">{profile.skills.map(skill => <li key={skill}>{skill}</li>)}</ul>}
-        {saveMessage && <p className="profile-save-message" role="status">{saveMessage}</p>}
-      </div>
-    </div>
+    <ProfileSummary profile={profile} photo={editing ? draftPhotoPreview : photoPreview} editing={editing} message={saveMessage} onEdit={beginEdit} />
 
     {editing && <form className="profile-form" noValidate onSubmit={saveProfile}>
       <div className="profile-form-grid">
-        <div className="profile-field">
-          <label htmlFor="profile-name">Name <span aria-hidden="true">*</span></label>
+        <FormField id="profile-name" label="Name" required error={showError('name')}>
           <input id="profile-name" name="name" value={draft.name} onChange={updateField} aria-invalid={Boolean(showError('name'))} aria-describedby={showError('name') ? 'profile-name-error' : undefined} />
-          {showError('name') && <span className="profile-error" id="profile-name-error" role="alert">{errors.name}</span>}
-        </div>
-        <div className="profile-field">
-          <label htmlFor="profile-major">Major <span aria-hidden="true">*</span></label>
+        </FormField>
+        <FormField id="profile-major" label="Major" required error={showError('major')}>
           <select id="profile-major" name="major" value={draft.major} onChange={updateField} aria-invalid={Boolean(showError('major'))} aria-describedby={showError('major') ? 'profile-major-error' : undefined}>
             <option value="">Choose a major</option>
             {MAJORS.map(major => <option key={major} value={major}>{major}</option>)}
           </select>
-          {showError('major') && <span className="profile-error" id="profile-major-error" role="alert">{errors.major}</span>}
-        </div>
+        </FormField>
       </div>
 
       <fieldset className="profile-year-field">
@@ -186,18 +220,19 @@ export function ProfileEditor() {
         {photoError && <span className="profile-error" id="profile-photo-error" role="alert">{photoError}</span>}
       </div>
 
-      <div className="profile-field">
-        <label htmlFor="profile-skill">Skill tags</label>
-        <div className="skill-entry"><input id="profile-skill" value={skillInput} onChange={event => { setSkillInput(event.target.value); setSkillError(''); }} onKeyDown={addSkill} placeholder="Type a skill and press Enter" /><button className="profile-edit-button" type="button" onClick={addSkill}>Add skill</button></div>
-        {skillError && <span className="profile-error" role="alert">{skillError}</span>}
-        {draft.skills.length > 0 && <ul className="profile-tags editable-tags" aria-label="Editable skill tags">{draft.skills.map(skill => <li key={skill}>{skill}<button type="button" aria-label={`Remove ${skill}`} onClick={() => removeSkill(skill)}>×</button></li>)}</ul>}
-      </div>
+      <SkillTagEditor skills={draft.skills} onChange={skills => setDraft(current => ({ ...current, skills }))} />
 
       <div className="profile-form-actions"><button className="profile-save-button" type="submit">Save</button><button className="profile-cancel-button" type="button" onClick={cancelEdit}>Cancel</button></div>
       <p className="profile-field-note">Profile text and skill tags are saved only in this browser. The photo preview is temporary and resets after reload.</p>
     </form>}
   </section>;
 }
+
+const CONTACT_FIELDS = [
+  { name: 'name', label: 'Name', type: 'text' },
+  { name: 'email', label: 'Email', type: 'email' },
+  { name: 'message', label: 'Message', multiline: true },
+];
 
 export function ContactForm() {
   const [form, setForm] = useState({ name: '', email: '', message: '' });
@@ -217,6 +252,8 @@ export function ContactForm() {
     setComplete(false);
   }
 
+  const touch = field => setTouched(current => ({ ...current, [field]: true }));
+
   function submit(event) {
     event.preventDefault();
     setSubmitted(true);
@@ -230,9 +267,13 @@ export function ContactForm() {
   return <section className="contact-section" aria-labelledby="contact-heading">
     <div className="contact-heading"><p className="contact-kicker">SAY HELLO</p><h2 id="contact-heading">Contact Me</h2><p>This is a local form practice. Your message is not sent or stored.</p></div>
     <form className="contact-form" noValidate onSubmit={submit}>
-      <div className="contact-field"><label htmlFor="contact-name">Name <span aria-hidden="true">*</span></label><input id="contact-name" name="name" value={form.name} onChange={update} onBlur={() => setTouched(current => ({ ...current, name: true }))} aria-invalid={Boolean(showError('name'))} />{showError('name') && <span className="contact-error" role="alert">{errors.name}</span>}</div>
-      <div className="contact-field"><label htmlFor="contact-email">Email <span aria-hidden="true">*</span></label><input id="contact-email" name="email" type="email" value={form.email} onChange={update} onBlur={() => setTouched(current => ({ ...current, email: true }))} aria-invalid={Boolean(showError('email'))} />{showError('email') && <span className="contact-error" role="alert">{errors.email}</span>}</div>
-      <div className="contact-field contact-message-field"><label htmlFor="contact-message">Message <span aria-hidden="true">*</span></label><textarea id="contact-message" name="message" rows="4" value={form.message} onChange={update} onBlur={() => setTouched(current => ({ ...current, message: true }))} aria-invalid={Boolean(showError('message'))} />{showError('message') && <span className="contact-error" role="alert">{errors.message}</span>}</div>
+      {CONTACT_FIELDS.map(({ name, label, type, multiline }) => {
+        const id = `contact-${name}`;
+        const props = { id, name, value: form[name], onChange: update, onBlur: () => touch(name), 'aria-invalid': Boolean(showError(name)), 'aria-describedby': showError(name) ? `${id}-error` : undefined };
+        return <FormField key={name} id={id} label={label} required error={showError(name)} className={`contact-field${multiline ? ' contact-message-field' : ''}`} errorClass="contact-error">
+          {multiline ? <textarea rows="4" {...props} /> : <input type={type} {...props} />}
+        </FormField>;
+      })}
       <div className="contact-submit-row"><button className="contact-submit" type="submit">Complete practice message</button>{complete && <p className="contact-success" role="status">Practice message completed. Nothing was sent.</p>}</div>
     </form>
   </section>;
