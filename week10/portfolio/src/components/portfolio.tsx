@@ -24,6 +24,8 @@ import { projects, type ProjectId } from "@/data/projects";
 import { skillCategories, skills, type SkillCategory } from "@/data/skills";
 import { terminalCommands, type TerminalCommand } from "@/data/terminal-commands";
 import { timeline } from "@/data/timeline";
+import ThemeToggle from "@/components/ThemeToggle";
+import { useTheme } from "@/hooks/useTheme";
 
 const navigation = [
   { id: "about", label: "About", symbol: "◎" },
@@ -43,7 +45,6 @@ const brandIcons: Record<string, SimpleIcon> = {
   github: siGithub,
 };
 
-type Theme = "night" | "daybreak";
 type Connector = { projectId: ProjectId; path: string };
 
 function Counter({
@@ -166,7 +167,7 @@ function ProjectCard({
 }
 
 export function Portfolio() {
-  const [theme, setTheme] = useState<Theme>("night");
+  const { theme, toggleTheme } = useTheme();
   const [activeSection, setActiveSection] = useState("top");
   const [activeRole, setActiveRole] = useState(0);
   const [activeCategory, setActiveCategory] = useState<SkillCategory | "All">(
@@ -359,25 +360,6 @@ export function Portfolio() {
     [],
   );
 
-  useEffect(() => {
-    const applySavedTheme = (value: string | null) => {
-      if (value === "light") setTheme("daybreak");
-      else if (value === "dark") setTheme("night");
-    };
-    try { applySavedTheme(localStorage.getItem("theme")); } catch { /* Keep the default theme when storage is unavailable. */ }
-    const syncTheme = (event: StorageEvent) => {
-      if (event.key === "theme") applySavedTheme(event.newValue);
-    };
-    window.addEventListener("storage", syncTheme);
-    return () => window.removeEventListener("storage", syncTheme);
-  }, []);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === "night" ? "daybreak" : "night";
-    setTheme(nextTheme);
-    try { localStorage.setItem("theme", nextTheme === "night" ? "dark" : "light"); } catch { /* The theme still works for this page. */ }
-  };
-
   return (
     <div className="site-shell" data-theme={theme} id="top">
       <div className="sky-noise" aria-hidden="true" />
@@ -398,20 +380,7 @@ export function Portfolio() {
             <span className="availability-dot" aria-hidden="true" />
             OPEN TO LEARNING
           </span>
-          <button
-            className="theme-toggle"
-            type="button"
-            onClick={toggleTheme}
-            aria-pressed={theme === "night"}
-            aria-label={
-              theme === "night"
-                ? "Switch to the daybreak color theme"
-                : "Switch to the night sky color theme"
-            }
-          >
-            <span aria-hidden="true">{theme === "night" ? "☼" : "☾"}</span>
-            {theme === "night" ? "Daybreak" : "Night sky"}
-          </button>
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
         </div>
       </header>
 

@@ -1,32 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
+import { useTheme } from "@/hooks/useTheme";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { skills } from "@/data/skills";
 
 export default function ResumePage() {
-  const [theme, setTheme] = useState<"night" | "daybreak">("night");
-
-  useEffect(() => {
-    const applySavedTheme = (value: string | null) => {
-      if (value === "light") setTheme("daybreak");
-      else if (value === "dark") setTheme("night");
-    };
-    try { applySavedTheme(localStorage.getItem("theme")); } catch { /* Keep the default theme when storage is unavailable. */ }
-    const syncTheme = (event: StorageEvent) => {
-      if (event.key === "theme") applySavedTheme(event.newValue);
-    };
-    window.addEventListener("storage", syncTheme);
-    return () => window.removeEventListener("storage", syncTheme);
-  }, []);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === "night" ? "daybreak" : "night";
-    setTheme(nextTheme);
-    try { localStorage.setItem("theme", nextTheme === "night" ? "dark" : "light"); } catch { /* The theme still works for this page. */ }
-  };
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <div className="site-shell resume-theme-shell" data-theme={theme}>
@@ -35,9 +17,7 @@ export default function ResumePage() {
           <Link className="button button--quiet" href="/">
             ← Back to portfolio
           </Link>
-          <button className="theme-toggle" type="button" onClick={toggleTheme} aria-pressed={theme === "night"}>
-            {theme === "night" ? "Daybreak" : "Night sky"}
-          </button>
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
           <button
             className="button button--primary"
             type="button"

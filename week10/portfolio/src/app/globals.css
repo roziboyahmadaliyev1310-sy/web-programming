@@ -1,12 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
 }
 
 * {
   box-sizing: border-box;
+}
+*, *::before, *::after {
+  transition-duration: 160ms;
+  transition-timing-function: ease;
 }
 
 html {
@@ -15,8 +19,8 @@ html {
 
 body {
   margin: 0;
-  background: #120d24;
-  color: #f5eedf;
+  background: #FFFFFF;
+  color: #111111;
   font-family: Arial, Helvetica, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -35,16 +39,17 @@ a {
 }
 
 ::selection {
-  color: #120d24;
-  background: #f2c46d;
+  color: #052E1A;
+  background: #E8F5EB;
 }
 
 :focus-visible {
-  outline: 2px solid #f2c46d;
-  outline-offset: 4px;
+  outline: 3px solid #16834B;
+  outline-offset: 3px;
 }
 
 .site-shell {
+  color-scheme: dark;
   --sky: #08130E;
   --sky-raised: #173024;
   --sky-card: #10231A;
@@ -54,9 +59,10 @@ a {
   --muted: #B7D3C3;
   --muted-strong: #A7F3D0;
   --line: #2C5240;
-  --line-strong: #4F8A6C;
+  --line-strong: #6EE7A8;
   --gold: #6EE7A8;
-  --gold-bright: #A7F3D0;
+  --gold-bright: #6EE7A8;
+  --gold-soft: #1F4733;
   --coral: #FCA5A5;
   --teal: #6EE7A8;
   --button-ink: #052E1A;
@@ -67,17 +73,12 @@ a {
   min-height: 100vh;
   overflow: clip;
   padding: 0 clamp(20px, 5vw, 82px);
-  background:
-    radial-gradient(ellipse at 82% 13%, rgba(52, 211, 153, 0.08), transparent 34rem),
-    radial-gradient(ellipse at 5% 52%, rgba(110, 231, 168, 0.06), transparent 34rem),
-    var(--sky);
+  background: var(--sky);
   color: var(--ink);
-  transition:
-    background-color 350ms ease,
-    color 350ms ease;
+  transition: background-color 160ms ease, color 160ms ease;
 }
 
-.site-shell[data-theme="daybreak"] {
+.site-shell[data-theme="light"] {
   color-scheme: light;
   --sky: #FFFFFF;
   --sky-raised: #F4F4F4;
@@ -86,11 +87,12 @@ a {
   --ink: #111111;
   --ink-soft: #5F6368;
   --muted: #5F6368;
-  --muted-strong: #14532D;
+  --muted-strong: #16834B;
   --line: #D1D1D1;
   --line-strong: #16834B;
   --gold: #16834B;
-  --gold-bright: #116B3B;
+  --gold-bright: #16834B;
+  --gold-soft: #E8F5EB;
   --coral: #9B1C1C;
   --teal: #16834B;
   --button-ink: #FFFFFF;
@@ -98,10 +100,10 @@ a {
   background: var(--sky);
 }
 
-.site-shell[data-theme="night"] .sky-glow--one {
+.site-shell[data-theme="dark"] .sky-glow--one {
   box-shadow: 0 0 260px 130px rgba(52, 211, 153, 0.08);
 }
-.site-shell[data-theme="night"] .sky-glow--two {
+.site-shell[data-theme="dark"] .sky-glow--two {
   box-shadow: 0 0 240px 130px rgba(110, 231, 168, 0.06);
 }
 
@@ -222,33 +224,28 @@ main,
 }
 
 .theme-toggle {
-  display: inline-flex;
-  min-height: 38px;
-  align-items: center;
-  gap: 9px;
-  padding: 0 13px;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  padding: 0;
   border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--sky-card);
-  color: var(--ink-soft);
+  border-radius: 50%;
+  background: var(--sky-raised);
+  color: var(--gold);
   cursor: pointer;
-  font-size: 0.77rem;
-  transition:
-    border-color 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
+  font-size: 1.45rem;
+  line-height: 1;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
 .theme-toggle:hover {
-  transform: translateY(-2px);
-  border-color: var(--line-strong);
-  color: var(--gold);
+  transform: translateY(-1px);
+  border-color: var(--gold);
+  background: var(--gold-soft);
 }
 
-.theme-toggle span {
-  color: var(--gold);
-  font-size: 1.1rem;
-}
+.theme-toggle span { color: inherit; }
 
 .star-dock {
   position: fixed;
@@ -563,7 +560,7 @@ h1,
   filter: saturate(0.96) contrast(1.04);
 }
 
-.site-shell[data-theme="night"] .portrait-image {
+.site-shell[data-theme="dark"] .portrait-image {
   mix-blend-mode: normal;
 }
 
@@ -575,7 +572,7 @@ h1,
   pointer-events: none;
 }
 
-.site-shell[data-theme="daybreak"] .portrait-wash {
+.site-shell[data-theme="light"] .portrait-wash {
   background: linear-gradient(180deg, transparent 45%, rgba(76, 43, 57, 0.42));
 }
 
@@ -1755,7 +1752,7 @@ h1,
   padding: 0;
   background: transparent;
 }
-.site-shell[data-theme="night"] .resume-page {
+.site-shell[data-theme="dark"] .resume-page {
   background:
     radial-gradient(ellipse at 85% 0, rgba(52, 211, 153, 0.08), transparent 34rem),
     var(--sky);
@@ -2168,9 +2165,10 @@ h1,
   }
 
   .theme-toggle {
-    min-height: 35px;
-    padding-inline: 10px;
-    font-size: 0.68rem;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    font-size: 1.45rem;
   }
 
   .hero-section {
@@ -2303,39 +2301,79 @@ h1,
 }
 
 /* Keep the portfolio's dark theme on the shared Web Programming palette. */
-.site-shell[data-theme="night"] :is(section,article,aside,nav,form,fieldset,table,pre,code,
+.site-shell[data-theme="dark"] :is(section,article,aside,nav,form,fieldset,table,pre,code,
   [class*="card"],[class*="panel"],[class*="tile"],[class*="sheet"],[class*="modal"],[class*="box"]) {
   border-color: #2C5240 !important;
   background-color: #10231A !important;
   background-image: none !important;
 }
-.site-shell[data-theme="night"] :is(input,select,textarea) {
-  border-color: #4F8A6C !important;
+.site-shell[data-theme="dark"] :is(input,select,textarea) {
+  border-color: #2C5240 !important;
   background: #0D1D15 !important;
   color: #F0FDF4 !important;
 }
-.site-shell[data-theme="night"] :is(button,.button,.theme-toggle) {
-  border-color: #4F8A6C !important;
-  background-color: #10231A !important;
+.site-shell[data-theme="dark"] :is(button:not(.theme-toggle),.button:not(.theme-toggle)) {
+  border-color: #2C5240 !important;
+  background-color: #1F4733 !important;
   color: #F0FDF4 !important;
 }
-.site-shell[data-theme="night"] :is(.button--primary,[class*="primary"]) {
-  border-color: #34D399 !important;
-  background-color: #34D399 !important;
+.site-shell[data-theme="dark"] :is(.button--primary,[class*="primary"]) {
+  border-color: #6EE7A8 !important;
+  background-color: #6EE7A8 !important;
   color: #052E1A !important;
 }
-.site-shell[data-theme="night"] :is(.button--primary,[class*="primary"]) * { color: #052E1A !important; }
-.site-shell[data-theme="night"] :is(h1,h2,h3,h4,h5,h6,a,.wordmark,.footer-mark,.eyebrow,.resume-role,.resume-contact a) {
-  color: #6EE7A8 !important;
-}
-.site-shell[data-theme="night"] :is(p,span,li,label,small,strong,em,td,th,dt,dd,summary,figcaption) {
+.site-shell[data-theme="dark"] :is(.button--primary,[class*="primary"]) * { color: #052E1A !important; }
+.site-shell[data-theme="dark"] .theme-toggle { border-color: #2C5240 !important; background: #173024 !important; color: #6EE7A8 !important; }
+.site-shell[data-theme="dark"] .theme-toggle:hover { border-color: #6EE7A8 !important; background: #1F4733 !important; transform: translateY(-1px); }
+.site-shell[data-theme="dark"] :is(h1,h2,h3,h4,h5,h6) {
   color: #F0FDF4 !important;
 }
-.site-shell[data-theme="night"] :is(.muted,.ink-soft,.resume-summary,.resume-contact,.resume-project-tech,.resume-note) {
+.site-shell[data-theme="dark"] :is(a,.wordmark,.footer-mark,.eyebrow,.resume-role,.resume-contact a) {
+  color: #6EE7A8 !important;
+}
+.site-shell[data-theme="dark"] :is(p,span,li,label,small,strong,em,td,th,dt,dd,summary,figcaption) {
+  color: #F0FDF4 !important;
+}
+.site-shell[data-theme="dark"] :is(.muted,.ink-soft,.resume-summary,.resume-contact,.resume-project-tech,.resume-note) {
   color: #B7D3C3 !important;
 }
-.site-shell[data-theme="night"] :is(.error,[role="alert"],[aria-invalid="true"],.invalid) { color: #FCA5A5 !important; }
-.site-shell[data-theme="night"] :is(.warning,[data-state="warning"]) { color: #FCD34D !important; }
+.site-shell[data-theme="dark"] :is(.error,[role="alert"],[aria-invalid="true"],.invalid) { color: #FCA5A5 !important; }
+.site-shell[data-theme="dark"] :is(.warning,[data-state="warning"]) { color: #FCD34D !important; }
+.site-shell[data-theme="dark"] :is(pre,code) { border-color: #2C5240 !important; background: #173024 !important; color: #F0FDF4 !important; }
+.site-shell[data-theme="dark"] .button--primary:hover { background: #34D399 !important; }
+
+.site-shell[data-theme="light"] :is(section,article,aside,nav,form,fieldset,table,pre,code,
+  [class*="card"],[class*="panel"],[class*="tile"],[class*="sheet"],[class*="modal"],[class*="box"]) {
+  border-color: #D1D1D1 !important;
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+.site-shell[data-theme="light"] :is(input,select,textarea) {
+  border-color: #D1D1D1 !important;
+  background: #FFFFFF !important;
+  color: #111111 !important;
+}
+.site-shell[data-theme="light"] :is(button:not(.theme-toggle),.button:not(.theme-toggle)) {
+  border-color: #D1D1D1 !important;
+  background-color: #E8F5EB !important;
+  color: #111111 !important;
+}
+.site-shell[data-theme="light"] :is(.button--primary,[class*="primary"]) {
+  border-color: #16834B !important;
+  background-color: #16834B !important;
+  color: #FFFFFF !important;
+}
+.site-shell[data-theme="light"] :is(.button--primary,[class*="primary"]) * { color: #FFFFFF !important; }
+.site-shell[data-theme="light"] :is(h1,h2,h3,h4,h5,h6,p,span,li,label,small,strong,em,td,th,dt,dd,summary,figcaption) {
+  color: #111111 !important;
+}
+.site-shell[data-theme="light"] :is(a,.wordmark,.footer-mark,.eyebrow,.resume-role,.resume-contact a) { color: #16834B !important; }
+.site-shell[data-theme="light"] :is(.muted,.ink-soft,.resume-summary,.resume-contact,.resume-project-tech,.resume-note) { color: #5F6368 !important; }
+.site-shell[data-theme="light"] :is(pre,code) { border-color: #D1D1D1 !important; background: #F4F4F4 !important; color: #222222 !important; }
+.site-shell[data-theme="light"] .theme-toggle { border-color: #D1D1D1 !important; background: #F4F4F4 !important; color: #16834B !important; }
+.site-shell[data-theme="light"] .theme-toggle:hover { border-color: #16834B !important; background: #E8F5EB !important; transform: translateY(-1px); }
+.site-shell[data-theme="light"] .button--primary:hover { background: #116B3B !important; }
+.site-shell :is(.error,[role="alert"],[aria-invalid="true"],.invalid) { color: var(--coral) !important; }
 
 @media print {
   .site-shell,
