@@ -20,7 +20,7 @@ function dayName(isoDate) {
 }
 
 function coordinateText(value, direction) {
-  return `${Math.abs(value)}° ${value < 0 ? direction[1] : direction[0]}`;
+  return `${Math.abs(value).toFixed(4)}° ${value < 0 ? direction[1] : direction[0]}`;
 }
 
 function validateCoordinates(latitudeText, longitudeText) {
@@ -139,6 +139,8 @@ export default function WeatherDashboard() {
 
   const current = weather?.current;
   const condition = current ? describeWeather(current.weather_code) : null;
+  const appliedLatitudeText = coordinateText(applied.latitude, ['N', 'S']);
+  const appliedLongitudeText = coordinateText(applied.longitude, ['E', 'W']);
   const weatherFiles = [
     { label: 'WeatherDashboard.jsx', source: componentSource },
     { label: 'Geocoding & WMO Mapping', source: utilitySource },
@@ -164,7 +166,7 @@ export default function WeatherDashboard() {
             <label>Longitude<input inputMode="decimal" type="number" step="any" value={longitudeInput} onChange={event => setLongitudeInput(event.target.value)} /></label>
             <button className="button primary" type="submit">Get Weather</button>
           </form>
-          <p className="coordinates-in-use" role="status">Coordinates currently in use: {applied.latitude}, {applied.longitude}</p>
+          <p className="coordinates-in-use" role="status">Coordinates currently in use: {appliedLatitudeText}, {appliedLongitudeText}</p>
         </div>
         {notice && <p className="notice" role="status">{notice}</p>}
         {error && <p className="message error" role="alert">{error}</p>}
@@ -177,8 +179,8 @@ export default function WeatherDashboard() {
               <Metric label="Humidity" value={`${current.relative_humidity_2m}%`} />
               <Metric label="Precipitation" value={`${current.precipitation} mm`} />
               <Metric label="WMO code" value={current.weather_code} />
-              <Metric label="Latitude" value={coordinateText(weather.latitude, ['N', 'S'])} />
-              <Metric label="Longitude" value={coordinateText(weather.longitude, ['E', 'W'])} />
+              <Metric label="Latitude" value={appliedLatitudeText} />
+              <Metric label="Longitude" value={appliedLongitudeText} />
             </div>
           </div>
           <div className="forecast-heading"><h3>7-day forecast</h3><span className="secondary">{weather.timezone}</span></div>

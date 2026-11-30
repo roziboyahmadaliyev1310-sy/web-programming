@@ -3,11 +3,10 @@
 :root {
   font-family: Inter, 'Segoe UI', sans-serif;
   color: #123b2a;
-  background: #f3fbf6;
+  background: var(--theme-page, #FFFFFF);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --white: #fff;
-  --mint: #f3fbf6;
   --soft-green: #dcfce7;
   --emerald: #047857;
   --forest: #064e3b;
@@ -24,7 +23,7 @@
 
 * { box-sizing: border-box; }
 html { min-width: 320px; scroll-behavior: smooth; }
-body { min-width: 320px; min-height: 100vh; margin: 0; background: linear-gradient(145deg, #fff 2%, var(--mint) 47%, #eaf8ef 100%); }
+body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--theme-page, #FFFFFF); }
 button, input, textarea, select { font: inherit; }
 button { color: inherit; }
 a { color: var(--emerald); }
