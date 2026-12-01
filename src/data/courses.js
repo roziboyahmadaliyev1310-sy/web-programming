@@ -25,6 +25,7 @@ export const COURSES = [
   { folder: 'week11-2', href: 'week11-2/dist/index.html', name: 'Week 11-2 · React Components & Props', detail: 'Five hands-on tasks for reusable components, props, and interactive UI.', topic: 'react' },
   { folder: 'week12', href: 'week12/index.html', name: 'Week 12 · React State, Events & Cart', detail: 'Eight interactive exercises, including a product catalog and shopping cart.', topic: 'react' },
   { folder: 'week12-2', href: 'week12-2/dist/index.html', name: 'Week 12_2 · React Effects', detail: 'Friday lessons on APIs, useEffect cleanup patterns, and quizzes.', topic: 'react' },
-  { folder: 'week13', href: 'week13/dist/index.html', name: 'Week 13 · React Forms', detail: 'Six interactive form exercises with live validation and student previews.', topic: 'react' },
+  { folder: 'week13_1', href: 'week13_1/dist/index.html', name: 'Week 13_1 · React Forms', detail: 'Six interactive form exercises with live validation and student previews.', topic: 'react' },
+  { folder: 'week13_2', href: 'week13_2/dist/index.html', name: 'Week 13_2 · Forms & Controlled Components', detail: 'Study hub: profile editor, multi-step wizard, forms lab, and sprint quizzes.', topic: 'react' },
   { folder: 'group project', href: 'group%20project/index.html', name: 'Group Project', detail: 'Travel discovery, planning, and tools.', topic: 'project', kicker: 'Featured project · API Atlas' },
 ];

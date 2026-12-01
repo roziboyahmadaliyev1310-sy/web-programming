@@ -1,11 +1,11 @@
-# Week 13: React Forms
+# Week 13_1: React Forms
 
-The Week 13 forms practice app is a standalone Vite project in this coursework repository. The main course homepage links to its built page at `week13/dist/index.html`.
+The Week 13 forms practice app is a standalone Vite project in this coursework repository. The main course homepage links to its built page at `week13_1/dist/index.html`.
 
 ## Run locally
 
 ```sh
-cd week13
+cd week13_1
 npm install
 npm run dev
 ```
@@ -16,7 +16,7 @@ Run `npm run check` for the form validation boundary checks.
 ## Folder structure
 
 ```text
-week13/
+week13_1/
 ├── index.html
 ├── package.json
 ├── package-lock.json

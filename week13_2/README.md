@@ -1,11 +1,11 @@
-# Week 13: React Forms & Controlled Components
+# Week 13_2: React Forms & Controlled Components
 
 A study hub for Week 13, built with Vite + React (JavaScript). It has six tasks covering controlled inputs, computed keys, validation, `useRef` and file upload, and accessible forms. Forms use only `useState` and `useRef`, with no form libraries.
 
 ## Run locally
 
 ```sh
-cd week13_1
+cd week13_2
 npm install
 npm run dev
 ```
@@ -29,7 +29,7 @@ Open the local URL that Vite prints (usually http://localhost:5173).
 ## Folder structure
 
 ```text
-week13_1/
+week13_2/
 ├── index.html
 ├── package.json
 ├── vite.config.js

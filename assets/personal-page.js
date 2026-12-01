@@ -9678,10 +9678,17 @@ var ue = [
 		topic: "react"
 	},
 	{
-		folder: "week13",
-		href: "week13/dist/index.html",
-		name: "Week 13 · React Forms",
+		folder: "week13_1",
+		href: "week13_1/dist/index.html",
+		name: "Week 13_1 · React Forms",
 		detail: "Six interactive form exercises with live validation and student previews.",
+		topic: "react"
+	},
+	{
+		folder: "week13_2",
+		href: "week13_2/dist/index.html",
+		name: "Week 13_2 · Forms & Controlled Components",
+		detail: "Study hub: profile editor, multi-step wizard, forms lab, and sprint quizzes.",
 		topic: "react"
 	},
 	{
