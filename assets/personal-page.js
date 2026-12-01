@@ -9687,8 +9687,8 @@ var ue = [
 	{
 		folder: "week13_2",
 		href: "week13_2/dist/index.html",
-		name: "Week 13_2 · Forms & Controlled Components",
-		detail: "Study hub: profile editor, multi-step wizard, forms lab, and sprint quizzes.",
+		name: "Week 13_2 · React Forms Lab",
+		detail: "Profile editor, multi-step wizard, feedback form, forms lab, and sprint quiz.",
 		topic: "react"
 	},
 	{
