@@ -1,36 +1,51 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Hub from './pages/Hub.jsx';
-import Task1ProfileEditor from './pages/Task1ProfileEditor.jsx';
-import Task2Wizard from './pages/Task2Wizard.jsx';
+import Task1Portfolio from './pages/Task1Portfolio.jsx';
+import Task2Catalog from './pages/Task2Catalog.jsx';
 import Task3StudyGuide from './pages/Task3StudyGuide.jsx';
-import Task4Feedback from './pages/Task4Feedback.jsx';
-import Task5Lab from './pages/Task5Lab.jsx';
-import Task6Quiz from './pages/Task6Quiz.jsx';
+import Task4RouterLab from './pages/Task4RouterLab.jsx';
+import Task5Quiz from './pages/Task5Quiz.jsx';
+import NotFound from './pages/NotFound.jsx';
 import { STUDENT } from './data/student.js';
 
-// Every page in one list: the nav bar and the page switch both read from it.
+// Pages of this hub. Every demo INSIDE the pages runs its own React Router, and React Router
+// does not allow one router inside another, so the hub switches pages with a tiny hash
+// "router" of its own: #/task1, #/task2 ... (refresh-safe on GitHub Pages).
 const PAGES = [
-  { id: 'hub', label: 'Week 13_2 Hub', Component: Hub },
-  { id: 'task1', label: 'Task 1: Profile Editor (HW)', Component: Task1ProfileEditor },
-  { id: 'task2', label: 'Task 2: Multi-Step Wizard', Component: Task2Wizard },
-  { id: 'task3', label: 'Task 3: Study Guide (1-3)', Component: Task3StudyGuide },
-  { id: 'task4', label: 'Task 4: Feedback Form', Component: Task4Feedback },
-  { id: 'task5', label: 'Task 5: Forms Lab (01-11)', Component: Task5Lab },
-  { id: 'task6', label: 'Task 6: Sprint Quiz', Component: Task6Quiz },
+  { path: '/', label: 'Week 13_2 Hub', Component: Hub },
+  { path: '/task1', label: 'Task 1: Portfolio SPA', Component: Task1Portfolio },
+  { path: '/task2', label: 'Task 2: Course Catalog', Component: Task2Catalog },
+  { path: '/task3', label: 'Task 3: Study Guide (1–4)', Component: Task3StudyGuide },
+  { path: '/task4', label: 'Task 4: Router Lab (01–07)', Component: Task4RouterLab },
+  { path: '/task5', label: 'Task 5: Sprint Quiz', Component: Task5Quiz },
 ];
+
+function readHashPath() {
+  const path = window.location.hash.replace(/^#/, '') || '/';
+  return path.startsWith('/') ? path : `/${path}`;
+}
+
+// Keeps the current "#/path" in state and updates it when the hash changes.
+function useHashPath() {
+  const [path, setPath] = useState(readHashPath);
+  useEffect(() => {
+    const onChange = () => {
+      setPath(readHashPath());
+      window.scrollTo({ top: 0 });
+    };
+    window.addEventListener('hashchange', onChange);
+    return () => window.removeEventListener('hashchange', onChange);
+  }, []);
+  return path;
+}
 
 // index.html sets data-theme before React loads, so the first paint already has the right colors.
 function currentTheme() {
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 }
 
-export default function App() {
-  // Simple state-based routing: the current page id lives in state.
-  const [pageId, setPageId] = useState('hub');
+function ThemeToggle() {
   const [theme, setTheme] = useState(currentTheme);
-
-  // Switch the theme inside the click handler (no effect needed) and save it
-  // under the same "theme" key the other weeks use.
   function toggleTheme() {
     const next = theme === 'dark' ? 'light' : 'dark';
     const root = document.documentElement;
@@ -41,46 +56,43 @@ export default function App() {
     try { localStorage.setItem('theme', next); } catch { /* storage may be unavailable */ }
     setTheme(next);
   }
-  const { Component } = PAGES.find(page => page.id === pageId);
+  return (
+    <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} aria-pressed={theme === 'dark'}>
+      <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+    </button>
+  );
+}
 
-  function openPage(id) {
-    setPageId(id);
-    window.scrollTo({ top: 0 });
-  }
+export default function App() {
+  const path = useHashPath();
+  const page = PAGES.find(item => item.path === path);
+  const Page = page ? page.Component : NotFound;
 
   return (
-    <div className="app">
-      <nav className="topnav" aria-label="Week 13 pages">
+    <>
+      {/* With HashRouter a plain href="#main" would be read as a route, so move focus by hand. */}
+      <a className="skip-link" href="#main" onClick={e => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to main content</a>
+      <nav className="topnav" aria-label="Week 13_2 pages">
         <div className="container topnav-inner">
           <div className="owner">
             <strong>{STUDENT.name}</strong>
             <span>ID {STUDENT.id}</span>
           </div>
           <div className="nav-pills">
-          {PAGES.map(page => (
-            <button
-              key={page.id}
-              type="button"
-              className="nav-pill"
-              aria-current={page.id === pageId ? 'page' : undefined}
-              onClick={() => openPage(page.id)}
-            >
-              {page.label}
-            </button>
-          ))}
+            {PAGES.map(item => (
+              <a key={item.path} href={`#${item.path}`} className="nav-pill" aria-current={item.path === path ? 'page' : undefined}>{item.label}</a>
+            ))}
           </div>
-          <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} aria-pressed={theme === 'dark'}>
-            <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
-          </button>
+          <ThemeToggle />
         </div>
       </nav>
-      <main className="container page">
-        {/* key={pageId} remounts the page, so each task starts fresh when opened. */}
-        <Component key={pageId} onOpen={openPage} />
+      <main className="container page" id="main" tabIndex={-1}>
+        {/* key remounts the page when switching, so each task starts fresh */}
+        <Page key={path} path={path} />
       </main>
       <footer className="site-footer">
         <div className="container">© 2026 {STUDENT.name} ({STUDENT.id}) · Web Programming · Week 13_2</div>
       </footer>
-    </div>
+    </>
   );
 }

@@ -9687,8 +9687,8 @@ var ue = [
 	{
 		folder: "week13_2",
 		href: "week13_2/dist/index.html",
-		name: "Week 13_2 · React Forms Lab",
-		detail: "Profile editor, multi-step wizard, feedback form, forms lab, and sprint quiz.",
+		name: "Week 13_2 · React Router & Navigation",
+		detail: "Portfolio SPA, course catalog, study guide, router lab, and sprint quiz.",
 		topic: "react"
 	},
 	{

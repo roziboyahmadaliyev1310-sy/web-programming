@@ -1,127 +1,238 @@
 import { useState } from 'react';
+import { Link, NavLink, Outlet, Route, Routes, useNavigate, useParams } from 'react-router-dom';
+import BrowserFrame from '../components/BrowserFrame.jsx';
 import Card from '../components/Card.jsx';
+import CodeBlock from '../components/CodeBlock.jsx';
 import Hero from '../components/Hero.jsx';
-import Field, { a11yProps } from '../components/Field.jsx';
-import CharCounter from '../components/CharCounter.jsx';
 
-/* ---------- Exercise 1: live character counter ---------- */
-function BioCounter() {
-  const MAX = 200;
-  const [bio, setBio] = useState('');
+/* ---------- Exercise 1: <Link> keeps React state, <a href> reloads and loses it ---------- */
+function Shell({ onFullReload }) {
+  const [count, setCount] = useState(0); // state that lives in the app shell
   return (
-    <Card badge="Exercise 1" title="Bio character counter" description="The count is derived from state: bio.length, recalculated on every render.">
-      <div className="field">
-        <label htmlFor="ex1-bio">Bio</label>
-        <textarea className="textarea" id="ex1-bio" maxLength={MAX} value={bio} onChange={e => setBio(e.target.value)} aria-describedby="ex1-count" />
-        <CharCounter id="ex1-count" length={bio.length} max={MAX} showRemaining />
-      </div>
-    </Card>
-  );
-}
-
-/* ---------- Exercise 2: contact form with field-level validation ---------- */
-const EMPTY_CONTACT = { name: '', email: '', message: '' };
-
-function validateField(name, value) {
-  if (name === 'name' && !value.trim()) return 'Name is required.';
-  if (name === 'email') {
-    if (!value.trim()) return 'Email is required.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Enter a valid email address.';
-  }
-  if (name === 'message' && value.trim().length < 10) return 'Message must be at least 10 characters.';
-  return '';
-}
-
-function ContactForm() {
-  const [form, setForm] = useState(EMPTY_CONTACT);
-  const [errors, setErrors] = useState({});
-  const [sent, setSent] = useState(false);
-
-  function handleChange(e) {
-    const { name, value } = e.target;
-    setForm(prev => ({ ...prev, [name]: value }));
-    setSent(false);
-    // Once a field shows an error, re-check it while the user types.
-    if (errors[name]) setErrors(prev => ({ ...prev, [name]: validateField(name, value) }));
-  }
-
-  // Field-level validation: check one field when the user leaves it.
-  function handleBlur(e) {
-    const { name, value } = e.target;
-    setErrors(prev => ({ ...prev, [name]: validateField(name, value) }));
-  }
-
-  function handleSubmit(e) {
-    e.preventDefault();
-    const nextErrors = Object.fromEntries(Object.keys(form).map(name => [name, validateField(name, form[name])]));
-    setErrors(nextErrors);
-    if (Object.values(nextErrors).some(Boolean)) return;
-    setSent(true);
-    setForm(EMPTY_CONTACT);
-  }
-
-  function handleReset() {
-    setForm(EMPTY_CONTACT); // clear values
-    setErrors({});          // and clear errors
-    setSent(false);
-  }
-
-  const props = name => ({ className: 'input', name, value: form[name], onChange: handleChange, onBlur: handleBlur, ...a11yProps(`ex2-${name}`, errors[name]) });
-
-  return (
-    <Card badge="Exercise 2" title="Contact form" description="Errors appear when you leave a field and when you submit. Reset clears values and errors.">
-      <form className="form" noValidate onSubmit={handleSubmit}>
-        <div className="row-2">
-          <Field id="ex2-name" label="Name" required error={errors.name}><input {...props('name')} /></Field>
-          <Field id="ex2-email" label="Email" required error={errors.email}><input {...props('email')} type="email" /></Field>
-        </div>
-        <Field id="ex2-message" label="Message" required error={errors.message}>
-          <textarea {...props('message')} className="textarea" />
-        </Field>
+    <div className="mini-site">
+      <header className="mini-header">
+        <strong>Counter: {count}</strong>
+        <button type="button" className="btn small" onClick={() => setCount(c => c + 1)}>+1</button>
+      </header>
+      <div className="mini-main mini-page">
+        <p>Click +1 a few times, then switch pages both ways:</p>
         <div className="btn-row">
-          <button type="submit" className="btn">Send message</button>
-          <button type="button" className="btn ghost" onClick={handleReset}>Reset</button>
+          <Link className="btn small" to="/about">{'<Link to="/about">'}</Link>
+          <Link className="btn small" to="/">{'<Link to="/">'}</Link>
+          <a className="btn small ghost" href="/about" onClick={e => onFullReload(e, '/about')}>{'<a href="/about">'}</a>
         </div>
-        {sent && <p className="alert success" role="status">Message sent (practice only, nothing left this page).</p>}
-      </form>
+        <Outlet />
+      </div>
+    </div>
+  );
+}
+
+
+function Exercise1() {
+  const [reloads, setReloads] = useState(0); // changing the key remounts the app = a fake full page load
+  const [startPath, setStartPath] = useState('/');
+
+  // A real <a href> asks the browser for a brand-new page, so all React state is lost.
+  // Here we simulate that by remounting the demo app at the new path.
+  function fullReload(e, path) {
+    e.preventDefault();
+    setStartPath(path);
+    setReloads(count => count + 1);
+  }
+
+  return (
+    <Card badge="Exercise 1" title="Link vs <a href>" description="<Link> changes the URL without reloading, so state survives. <a href> loads a whole new page, so the counter resets to 0.">
+      <BrowserFrame label="Link vs a demo" initialPath={startPath} frameKey={reloads}>
+        <Routes>
+          <Route element={<Shell onFullReload={fullReload} />}>
+            <Route path="/" element={<p className="hint">You are on Home.</p>} />
+            <Route path="/about" element={<p className="hint">You are on About.</p>} />
+          </Route>
+        </Routes>
+      </BrowserFrame>
+      <p className="hint" style={{ marginTop: 10 }}>Full page loads so far: <strong>{reloads}</strong></p>
+      <CodeBlock title="Answer" code={`
+// ✗ Full page reload: the app restarts and state is lost
+<a href="/about">About</a>
+
+// ✓ Client-side navigation: only the route content changes
+import { Link } from 'react-router-dom';
+<Link to="/about">About</Link>`} />
     </Card>
   );
 }
 
-/* ---------- Exercise 3: checkbox picker, max 3 ---------- */
-const SKILLS = ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'Git'];
-const MAX_SKILLS = 3;
+/* ---------- Exercise 2: several params in one path ---------- */
+const USERS = { 1: 'Amir', 2: 'Dilnoza' };
+const POSTS = { 10: 'My first React app', 11: 'Why I like Router', 20: 'CSS Grid tips' };
 
-function SkillPicker() {
-  const [selected, setSelected] = useState([]);
-  const atLimit = selected.length >= MAX_SKILLS; // derived
+function PostPage() {
+  const { userId, postId } = useParams(); // both come from the URL, always as strings
+  return (
+    <div className="mini-page">
+      <h3 className="mini-title">{POSTS[postId] ?? 'Unknown post'}</h3>
+      <p>by {USERS[userId] ?? 'unknown user'}</p>
+      <pre className="payload">useParams() = {JSON.stringify({ userId, postId })}</pre>
+    </div>
+  );
+}
 
-  function toggle(e) {
-    const { value, checked } = e.target;
-    setSelected(prev => (checked ? [...prev, value] : prev.filter(skill => skill !== value)));
+function Exercise2() {
+  return (
+    <Card badge="Exercise 2" title="Nested params with useParams" description="One route can hold more than one parameter: /users/:userId/posts/:postId.">
+      <BrowserFrame label="Nested params demo" initialPath="/users/1/posts/10">
+        <div className="mini-site">
+          <nav className="mini-nav mini-header" aria-label="Posts">
+            <NavLink to="/users/1/posts/10">/users/1/posts/10</NavLink>
+            <NavLink to="/users/1/posts/11">/users/1/posts/11</NavLink>
+            <NavLink to="/users/2/posts/20">/users/2/posts/20</NavLink>
+          </nav>
+          <div className="mini-main">
+            <Routes>
+              <Route path="/users/:userId/posts/:postId" element={<PostPage />} />
+            </Routes>
+          </div>
+        </div>
+      </BrowserFrame>
+      <CodeBlock title="Answer" code={`
+<Route path="/users/:userId/posts/:postId" element={<PostPage />} />
+
+function PostPage() {
+  const { userId, postId } = useParams();
+  // "/users/1/posts/10" → { userId: "1", postId: "10" }
+}`} />
+    </Card>
+  );
+}
+
+/* ---------- Exercise 3: navigate('/success', { replace: true }) ---------- */
+function CheckoutPage({ replace }) {
+  const navigate = useNavigate();
+  return (
+    <div className="mini-page">
+      <h3 className="mini-title">Checkout</h3>
+      <p>Pay, then we send you to /success. Afterwards, press ← Back in the address bar.</p>
+      <button type="button" className="btn small" style={{ justifySelf: 'start' }} onClick={() => navigate('/success', { replace })}>
+        Pay now → navigate('/success'{replace ? ', { replace: true }' : ''})
+      </button>
+    </div>
+  );
+}
+
+
+function Exercise3() {
+  // Our own copy of the history stack. Every history entry has a unique location.key,
+  // so PUSH adds one, REPLACE overwrites the current one, and POP (Back/Forward) finds it by key.
+  const [stack, setStack] = useState({ entries: [], index: 0 });
+  const [replace, setReplace] = useState(true);
+
+  function track(_message, location, type) {
+    const entry = { key: location.key, path: location.pathname };
+    setStack(prev => {
+      const found = prev.entries.findIndex(item => item.key === entry.key);
+      if (type === 'POP') {
+        return found === -1 ? { entries: [entry], index: 0 } : { ...prev, index: found }; // first load, or Back/Forward
+      }
+      if (type === 'REPLACE') {
+        const entries = [...prev.entries];
+        entries[prev.index] = entry;
+        return { entries, index: prev.index };
+      }
+      const entries = [...prev.entries.slice(0, prev.index + 1), entry]; // PUSH drops any "forward" entries
+      return { entries, index: entries.length - 1 };
+    });
   }
 
   return (
-    <Card badge="Exercise 3" title="Pick your top 3 skills" description="Multiple checkboxes store an array. When 3 are picked, the rest are disabled.">
-      <fieldset className="field" aria-describedby="ex3-status">
-        <legend>Skills ({selected.length} / {MAX_SKILLS})</legend>
-        <div className="choice-row">
-          {SKILLS.map(skill => {
-            const isChecked = selected.includes(skill);
-            return (
-              <label key={skill} className="choice">
-                <input type="checkbox" value={skill} checked={isChecked} disabled={atLimit && !isChecked} onChange={toggle} />
-                {skill}
-              </label>
-            );
-          })}
+    <Card badge="Exercise 3" title="navigate('/success', { replace: true })" description="replace swaps the current history entry instead of adding one, so Back skips the checkout page and can't submit the payment twice.">
+      <label className="choice" style={{ width: 'fit-content', marginBottom: 12 }}>
+        <input type="checkbox" checked={replace} onChange={e => { setReplace(e.target.checked); }} />
+        Use {'{ replace: true }'}
+      </label>
+      <div className="grid-2">
+        <BrowserFrame label="Replace demo" initialPath="/" frameKey={String(replace)} onNavigate={track}>
+          <div className="mini-site">
+            <nav className="mini-nav mini-header" aria-label="Shop">
+              <NavLink to="/" end>Home</NavLink>
+              <NavLink to="/cart">Cart</NavLink>
+              <NavLink to="/checkout">Checkout</NavLink>
+            </nav>
+            <div className="mini-main">
+              <Routes>
+                <Route path="/" element={<div className="mini-page"><p>Home. Go to Cart, then Checkout.</p></div>} />
+                <Route path="/cart" element={<div className="mini-page"><p>Cart: 2 items.</p><Link to="/checkout">Go to checkout →</Link></div>} />
+                <Route path="/checkout" element={<CheckoutPage replace={replace} />} />
+                <Route path="/success" element={<div className="mini-page"><h3 className="mini-title">Payment successful ✓</h3><p>Now press ← Back.</p></div>} />
+              </Routes>
+            </div>
+          </div>
+        </BrowserFrame>
+        <div className="form">
+          <p className="panel-label">History stack</p>
+          <ol className="history-stack">
+            {stack.entries.map((entry, index) => (
+              <li key={entry.key} className={index === stack.index ? 'current' : ''}>{entry.path}{index === stack.index && <span> ← you are here</span>}</li>
+            ))}
+          </ol>
+          <p className="hint">With replace on, /checkout is overwritten by /success, so Back goes to /cart.</p>
         </div>
-      </fieldset>
-      <div id="ex3-status" style={{ marginTop: 14 }}>
-        {atLimit
-          ? <p className="alert warning" role="alert">You've picked the maximum of 3 skills. Uncheck one to choose another.</p>
-          : <p className="hint">Selected: {selected.join(', ') || 'none yet'}</p>}
       </div>
+      <CodeBlock title="Answer" code={`
+const navigate = useNavigate();
+
+function handlePay() {
+  // ...payment succeeds
+  navigate('/success', { replace: true }); // checkout is replaced, not stacked
+}`} />
+    </Card>
+  );
+}
+
+/* ---------- Exercise 4: nested layout with <Outlet /> ---------- */
+function DashboardLayout() {
+  return (
+    <div className="dash">
+      <aside className="dash-side" aria-label="Dashboard">
+        <strong>Dashboard</strong>
+        <NavLink to="/dashboard" end>Overview</NavLink>
+        <NavLink to="/dashboard/grades">Grades</NavLink>
+        <NavLink to="/dashboard/settings">Settings</NavLink>
+      </aside>
+      <div className="dash-main">
+        {/* The child route renders here; the sidebar never re-mounts. */}
+        <Outlet />
+      </div>
+    </div>
+  );
+}
+
+function Exercise4() {
+  return (
+    <Card badge="Exercise 4" title="Nested layouts with <Outlet />" description="The sidebar belongs to the parent route; each child page renders in the parent's <Outlet />.">
+      <BrowserFrame label="Outlet demo" initialPath="/dashboard">
+        <Routes>
+          <Route path="/dashboard" element={<DashboardLayout />}>
+            <Route index element={<div className="mini-page"><h3 className="mini-title">Overview</h3><p>Index route: shown at exactly /dashboard.</p></div>} />
+            <Route path="grades" element={<div className="mini-page"><h3 className="mini-title">Grades</h3><p>Web Programming: A</p></div>} />
+            <Route path="settings" element={<div className="mini-page"><h3 className="mini-title">Settings</h3><p>Theme, language, notifications.</p></div>} />
+          </Route>
+        </Routes>
+      </BrowserFrame>
+      <CodeBlock title="Answer" code={`
+<Route path="/dashboard" element={<DashboardLayout />}>
+  <Route index element={<Overview />} />      {/* /dashboard */}
+  <Route path="grades" element={<Grades />} />    {/* /dashboard/grades */}
+  <Route path="settings" element={<Settings />} />
+</Route>
+
+function DashboardLayout() {
+  return (
+    <>
+      <Sidebar />
+      <Outlet />   {/* child page goes here */}
+    </>
+  );
+}`} />
     </Card>
   );
 }
@@ -129,10 +240,11 @@ function SkillPicker() {
 export default function Task3StudyGuide() {
   return (
     <>
-      <Hero badge="Study Guide · Exercises 1–3" title="Task 3: Study Guide Practice Exercises" subtitle="Live counter · field-level validation & reset · checkbox arrays with a limit" />
-      <BioCounter />
-      <ContactForm />
-      <SkillPicker />
+      <Hero badge="Study Guide · Exercises 1–4" title="Task 3: Study Guide Exercises (1–4)" subtitle="Interactive demos with code answers: Link vs <a>, nested params, replace navigation and <Outlet />" />
+      <Exercise1 />
+      <Exercise2 />
+      <Exercise3 />
+      <Exercise4 />
     </>
   );
 }
