@@ -1,5 +1,7 @@
 # Week 13_2: React Forms & Controlled Components
 
+By **Ruziboy Akhmadaliev** · Student ID 202539434
+
 A study hub for Week 13, built with Vite + React (JavaScript). It has six tasks covering controlled inputs, computed keys, validation, `useRef` and file upload, and accessible forms. Forms use only `useState` and `useRef`, with no form libraries.
 
 ## Run locally

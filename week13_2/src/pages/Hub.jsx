@@ -1,5 +1,6 @@
 import Card from '../components/Card.jsx';
 import Hero from '../components/Hero.jsx';
+import { STUDENT } from '../data/student.js';
 
 // Hub cards are data; the grid maps over them and renders one Card per task.
 const TASKS = [
@@ -46,10 +47,12 @@ export default function Hub({ onOpen }) {
   return (
     <>
       <Hero
-        badge="Week 13 · Study Hub"
-        title="Week 13: React Forms & Controlled Components"
+        badge="Week 13_2 · Study Hub"
+        title="Week 13_2: React Forms & Controlled Components"
         subtitle="Controlled Inputs · Computed Keys · Validation · useRef & File Upload · Accessibility"
-      />
+      >
+        <p className="byline">By <strong>{STUDENT.name}</strong> · Student ID <strong>{STUDENT.id}</strong></p>
+      </Hero>
       <div className="grid-3">
         {TASKS.map((task, index) => (
           <Card key={task.id} as="article" className="task-card" highlight={task.highlight} badge={task.badge} title={task.title}>
