@@ -9694,8 +9694,8 @@ var ue = [
 	{
 		folder: "week14",
 		href: "week14/dist/index.html",
-		name: "Week 14 · GitHub Repository Explorer",
-		detail: "Search a GitHub user’s recent repositories, filter by language, and open them on GitHub.",
+		name: "Week 14 · GitHub-Powered Portfolio",
+		detail: "GitHub-powered portfolio with projects, commits and profile, plus the repository explorer.",
 		topic: "react"
 	},
 	{

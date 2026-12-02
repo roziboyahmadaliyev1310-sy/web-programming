@@ -27,6 +27,6 @@ export const COURSES = [
   { folder: 'week12-2', href: 'week12-2/dist/index.html', name: 'Week 12_2 · React Effects', detail: 'Friday lessons on APIs, useEffect cleanup patterns, and quizzes.', topic: 'react' },
   { folder: 'week13_1', href: 'week13_1/dist/index.html', name: 'Week 13_1 · React Forms', detail: 'Six interactive form exercises with live validation and student previews.', topic: 'react' },
   { folder: 'week13_2', href: 'week13_2/dist/index.html', name: 'Week 13_2 · React Router & Navigation', detail: 'Portfolio SPA, course catalog, study guide, router lab, and sprint quiz.', topic: 'react' },
-  { folder: 'week14', href: 'week14/dist/index.html', name: 'Week 14 · GitHub Repository Explorer', detail: 'Search a GitHub user’s recent repositories, filter by language, and open them on GitHub.', topic: 'react' },
+  { folder: 'week14', href: 'week14/dist/index.html', name: 'Week 14 · GitHub-Powered Portfolio', detail: 'GitHub-powered portfolio with projects, commits and profile, plus the repository explorer.', topic: 'react' },
   { folder: 'group project', href: 'group%20project/index.html', name: 'Group Project', detail: 'Travel discovery, planning, and tools.', topic: 'project', kicker: 'Featured project · API Atlas' },
 ];

@@ -1,25 +1,39 @@
-# Week 14: GitHub Repository Explorer
+# Week 14: GitHub-Powered Portfolio
 
 By **Ruziboy Akhmadaliev** · Student ID 202539434
 
-A React app that shows a GitHub user's 10 most recently updated public repositories, using the GitHub REST API. Built with Vite and React.
+A React portfolio whose pages are loaded live from the GitHub REST API, plus the Week 14 practice challenge (GitHub Repository Explorer). Built with Vite, React and React Router.
 
-## Features
+**Live site:** <https://roziboyahmadaliyev1310-sy.github.io/web-programming/week14/dist/>
 
-- Text input for a GitHub username; the search runs when you press **Search** or Enter
-- Fetches `https://api.github.com/users/{username}/repos?per_page=10&sort=updated`
-- Loading spinner while the request is in progress
-- Repository cards with name, description, ⭐ stars, language and last updated time
-- Error message when the user does not exist (404), plus messages for the GitHub rate limit and network errors, with **Try again**
-- Clicking a card opens the repository on GitHub (`html_url`) in a new tab
-- Bonus: a language filter dropdown that shows only repositories in the chosen language
-- Light and dark mode, shared with the other weeks
+## Pages
 
-## How it works
+| Route | What it shows | API request |
+| ----- | ------------- | ----------- |
+| `#/` | Home: avatar, followers and repo count, my 3 most recently updated projects | `/users/{user}` and `/users/{user}/repos` |
+| `#/projects` | All my public repositories, with a language filter (`useState` + `filter`) | `/users/{user}/repos?per_page=100&sort=updated` |
+| `#/projects/:name` | Repository info (language, stars, forks, watchers, issues, branch, dates, size) and the last 3 commits | `/repos/{user}/{name}` and `/repos/{user}/{name}/commits?per_page=3` |
+| `#/about` | My GitHub profile: avatar, bio, followers, following, public repos | `/users/{user}` |
+| `#/explorer` | Practice challenge: search any username, loading spinner, 404 message, repo cards that open on GitHub, language filter | `/users/{username}/repos?per_page=10&sort=updated` |
 
-`src/useGithubRepos.js` runs the request in `useEffect` whenever a new search is submitted. It uses an `AbortController` in the cleanup function, so if you search again before the first request finishes, the older response is ignored. The language filter is computed from the fetched repositories, so it never makes a second request.
+Unknown routes show a 404 page, and a project name that does not exist shows a “not found” message.
 
-GitHub allows 60 requests an hour without signing in, which is why the app only fetches on submit and not on every keystroke.
+## The `useFetch` hook
+
+`src/hooks/useFetch.js` is used by every page:
+
+```js
+const { data, loading, error, reload } = useFetch(url);
+```
+
+- Fetches in `useEffect` whenever the `url` changes; passing `null` waits without fetching.
+- Cancels the request with an `AbortController` in the cleanup function, so a slow, older response never replaces a newer one.
+- Turns failed responses into an error with the HTTP status, and detects GitHub's rate limit (60 requests an hour without signing in).
+- Keeps successful responses in memory, so going back to a page you already opened costs no extra request. `reload()` fetches again.
+
+## Why hash routes
+
+GitHub Pages has no server-side routing, so a refresh on `/projects/weather-forecast` would be a 404. `HashRouter` keeps the route after the `#` (`#/projects/weather-forecast`), so every page can be refreshed or shared.
 
 ## Run locally
 
@@ -29,4 +43,4 @@ npm install
 npm run dev
 ```
 
-`npm run build` writes the site to `dist/`, which is what the course homepage links to.
+`npm run build` writes the site to `dist/`, which is what GitHub Pages serves and the course homepage links to.
