@@ -6,9 +6,9 @@ const user = (name) => encodeURIComponent(name);
 
 export const api = {
   profile: (name = GITHUB_USER) => `${API}/users/${user(name)}`,
-  repos: (name = GITHUB_USER, count = 100) => `${API}/users/${user(name)}/repos?per_page=${count}&sort=updated`,
+  repos: (name = GITHUB_USER, count = 10) => `${API}/users/${user(name)}/repos?per_page=${count}&sort=updated`,
   repo: (repo, name = GITHUB_USER) => `${API}/repos/${user(name)}/${encodeURIComponent(repo)}`,
-  commits: (repo, name = GITHUB_USER) => `${API}/repos/${user(name)}/${encodeURIComponent(repo)}/commits?per_page=3`,
+  commits: (repo, name = GITHUB_USER) => `${API}/repos/${user(name)}/${encodeURIComponent(repo)}/commits?per_page=5`,
 };
 
 // Turns a FetchError from useFetch into a title and a sentence people can act on.

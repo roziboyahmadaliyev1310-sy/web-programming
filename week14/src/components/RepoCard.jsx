@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { formatDateTime, languageColor, timeAgo } from '../lib/github.js';
 
 export function LanguageLabel({ language }) {
@@ -6,15 +5,15 @@ export function LanguageLabel({ language }) {
   return <><span className="lang-dot" style={{ background: languageColor(language) }} aria-hidden="true" />{language}</>;
 }
 
-// One repository. With `to` it links to a page in this app; without it, it opens the repo on GitHub.
-export default function RepoCard({ repo, to }) {
+// One repository in the Repo Explorer; the whole card opens the repo on GitHub.
+export default function RepoCard({ repo }) {
   const body = (
     <>
       <div className="repo-top">
         <h3 className="repo-name">{repo.name}</h3>
         {repo.fork && <span className="repo-tag">Fork</span>}
         {repo.archived && <span className="repo-tag">Archived</span>}
-        <span className="repo-open" aria-hidden="true">{to ? '→' : '↗'}</span>
+        <span className="repo-open" aria-hidden="true">↗</span>
       </div>
       <p className={repo.description ? 'repo-description' : 'repo-description empty'}>
         {repo.description || 'No description provided.'}
@@ -38,14 +37,10 @@ export default function RepoCard({ repo, to }) {
 
   return (
     <li>
-      {to ? (
-        <Link className="repo-card" to={to}>{body}</Link>
-      ) : (
-        <a className="repo-card" href={repo.html_url} target="_blank" rel="noopener noreferrer">
-          {body}
-          <span className="visually-hidden"> (opens on GitHub in a new tab)</span>
-        </a>
-      )}
+      <a className="repo-card" href={repo.html_url} target="_blank" rel="noopener noreferrer">
+        {body}
+        <span className="visually-hidden"> (opens on GitHub in a new tab)</span>
+      </a>
     </li>
   );
 }

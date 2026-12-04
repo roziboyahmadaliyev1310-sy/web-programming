@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useFetch } from '../hooks/useFetch.js';
 import { api, formatDate, formatDateTime, timeAgo } from '../lib/github.js';
@@ -13,14 +14,15 @@ function Stat({ label, value }) {
   );
 }
 
-function Commits({ name }) {
-  const { data: commits, loading, error, reload } = useFetch(api.commits(name));
+// One request for the last 5 commits (Code Challenge). The latest 3 are shown first (homework),
+// and the button reveals all 5.
+function Commits({ result: { data: commits, loading, error, reload }, showAll }) {
   if (loading) return <Loading>Loading the latest commits…</Loading>;
   if (error) return <ErrorBox error={error} onRetry={reload} notFound="Commits not found" />;
   if (!commits.length) return <EmptyState icon="∅">No commits yet.</EmptyState>;
   return (
-    <ol className="commit-list">
-      {commits.map(({ sha, html_url: url, commit, author }) => {
+    <ol className="commit-list" id="commit-list">
+      {commits.slice(0, showAll ? 5 : 3).map(({ sha, html_url: url, commit, author }) => {
         const [title, ...rest] = commit.message.split('\n');
         const who = author?.login ?? commit.author?.name ?? 'Unknown author';
         return (
@@ -47,6 +49,10 @@ function Commits({ name }) {
 export default function ProjectDetail() {
   const { name } = useParams();
   const { data: repo, loading, error, reload } = useFetch(api.repo(name));
+  // Both requests start together; the commits url only needs the name from the URL.
+  const commits = useFetch(api.commits(name));
+  const [showAllCommits, setShowAllCommits] = useState(false);
+  const canShowMore = (commits.data?.length ?? 0) > 3;
 
   return (
     <>
@@ -87,8 +93,13 @@ export default function ProjectDetail() {
           </section>
 
           <section className="card" aria-labelledby="commits-title">
-            <h2 id="commits-title" className="card-title">Last 3 commits</h2>
-            <Commits name={repo.name} />
+            <div className="section-head">
+              <h2 id="commits-title" className="card-title">Last {showAllCommits && canShowMore ? 5 : 3} commits</h2>
+              {canShowMore && <button type="button" className="btn ghost small" aria-expanded={showAllCommits} aria-controls="commit-list" onClick={() => setShowAllCommits(all => !all)}>
+                {showAllCommits ? 'Show last 3' : 'Show last 5'}
+              </button>}
+            </div>
+            <Commits result={commits} showAll={showAllCommits} />
           </section>
         </>
       )}

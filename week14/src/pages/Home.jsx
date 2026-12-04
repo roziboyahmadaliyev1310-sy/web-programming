@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useFetch } from '../hooks/useFetch.js';
 import { GITHUB_USER, api } from '../lib/github.js';
 import { STUDENT } from '../lib/student.js';
-import RepoCard from '../components/RepoCard.jsx';
+import ProjectCard from '../components/ProjectCard.jsx';
 import { ErrorBox, Loading } from '../components/StatusViews.jsx';
 
 export default function Home() {
@@ -43,9 +43,18 @@ export default function Home() {
         {repos.error && <ErrorBox error={repos.error} onRetry={repos.reload} notFound="GitHub account not found" />}
         {latest.length > 0 && (
           <ul className="repo-grid">
-            {latest.map(repo => <RepoCard key={repo.id} repo={repo} to={`/projects/${encodeURIComponent(repo.name)}`} />)}
+            {latest.map(repo => <ProjectCard key={repo.id} repo={repo} />)}
           </ul>
         )}
+      </section>
+
+      <section className="card practice-card" aria-labelledby="exercises-title">
+        <div>
+          <span className="badge">Week 14 · Practice exercises</span>
+          <h2 id="exercises-title" className="card-title">Exercises 1–4</h2>
+          <p className="subtitle">Async effects, fetching post #1 on mount, JSON.parse vs res.json(), and checking status and content-type, each with a live demo.</p>
+        </div>
+        <Link className="btn ghost" to="/exercises">Open the exercises →</Link>
       </section>
 
       <section className="card practice-card" aria-labelledby="practice-title">

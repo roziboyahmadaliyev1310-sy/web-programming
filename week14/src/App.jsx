@@ -6,6 +6,7 @@ import Projects from './pages/Projects.jsx';
 import ProjectDetail from './pages/ProjectDetail.jsx';
 import About from './pages/About.jsx';
 import Explorer from './pages/Explorer.jsx';
+import Exercises from './pages/Exercises.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { STUDENT } from './lib/student.js';
 
@@ -13,6 +14,7 @@ const NAV = [
   { to: '/', label: 'Home', end: true },
   { to: '/projects', label: 'Projects' },
   { to: '/about', label: 'About' },
+  { to: '/exercises', label: 'Exercises 1–4' },
   { to: '/explorer', label: 'Repo Explorer' },
 ];
 
@@ -61,6 +63,7 @@ export default function App() {
           <Route path="projects" element={<Projects />} />
           <Route path="projects/:name" element={<ProjectDetail />} />
           <Route path="about" element={<About />} />
+          <Route path="exercises" element={<Exercises />} />
           <Route path="explorer" element={<Explorer />} />
           <Route path="*" element={<NotFound />} />
         </Route>
