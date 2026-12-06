@@ -1,0 +1,16 @@
+{
+  "name": "personal-page-server",
+  "version": "1.0.0",
+  "description": "Serves my personal page (the repo root) with Node's built-in http and fs modules",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  },
+  "type": "commonjs"
+}
