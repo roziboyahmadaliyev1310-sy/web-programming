@@ -28,5 +28,6 @@ export const COURSES = [
   { folder: 'week13_1', href: 'week13_1/dist/index.html', name: 'Week 13_1 · React Forms', detail: 'Six interactive form exercises with live validation and student previews.', topic: 'react' },
   { folder: 'week13_2', href: 'week13_2/dist/index.html', name: 'Week 13_2 · React Router & Navigation', detail: 'Portfolio SPA, course catalog, study guide, router lab, and sprint quiz.', topic: 'react' },
   { folder: 'week14', href: 'week14/dist/index.html', name: 'Week 14 · GitHub-Powered Portfolio', detail: 'GitHub-powered portfolio, Exercises 1–4 with live demos, and the repository explorer.', topic: 'react' },
+  { folder: 'week14_2', href: 'week14_2/dist/index.html', name: 'Week 14_2 · Node.js Basics', detail: 'fs module, module.exports vs exports, listing files and .gitignore, with runnable scripts.', topic: 'javascript' },
   { folder: 'group project', href: 'group%20project/index.html', name: 'Group Project', detail: 'Travel discovery, planning, and tools.', topic: 'project', kicker: 'Featured project · API Atlas' },
 ];

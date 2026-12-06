@@ -1,0 +1,2 @@
+Hello from Week 14_2!
+This small file is read by ex1-read-file.js.

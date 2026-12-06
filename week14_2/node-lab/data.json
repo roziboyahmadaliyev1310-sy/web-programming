@@ -1,0 +1,7 @@
+{
+  "students": [
+    { "name": "Aziza Karimova", "major": "Computer Science" },
+    { "name": "Jasur Toshmatov", "major": "Information Systems" },
+    { "name": "Malika Rahimova", "major": "Software Engineering" }
+  ]
+}

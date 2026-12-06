@@ -9699,6 +9699,13 @@ var ue = [
 		topic: "react"
 	},
 	{
+		folder: "week14_2",
+		href: "week14_2/dist/index.html",
+		name: "Week 14_2 · Node.js Basics",
+		detail: "fs module, module.exports vs exports, listing files and .gitignore, with runnable scripts.",
+		topic: "javascript"
+	},
+	{
 		folder: "group project",
 		href: "group%20project/index.html",
 		name: "Group Project",

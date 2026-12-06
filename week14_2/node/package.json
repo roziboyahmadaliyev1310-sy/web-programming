@@ -1,0 +1,10 @@
+{
+  "name": "week14-2-node-exercises",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "ex1": "node ex1-read-file.js",
+    "ex2": "node ex2/main.js",
+    "ex3": "node ex3-list-files.js"
+  }
+}
