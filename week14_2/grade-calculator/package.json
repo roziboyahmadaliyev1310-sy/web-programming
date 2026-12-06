@@ -1,0 +1,11 @@
+{
+  "name": "grade-calculator",
+  "version": "1.0.0",
+  "description": "Reads students.json, calculates averages and grades, writes grades.json and prints a table",
+  "main": "grades.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node grades.js"
+  },
+  "license": "ISC"
+}
