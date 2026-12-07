@@ -344,11 +344,6 @@ a.btn { text-decoration: none; }
 .btn-row .filter-pill { font-family: var(--mono); font-size: .8rem; font-variant-ligatures: none; }
 
 /* ---------- Week 14_2: Node.js projects ---------- */
-.jump-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 8px 0 0; padding: 0; list-style: none; }
-.jump-cards a { display: grid; gap: 2px; height: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); text-decoration: none; transition: border-color .15s, transform .15s; }
-.jump-cards a:hover { border-color: var(--accent); transform: translateY(-2px); }
-.jump-cards strong { color: var(--accent); }
-.jump-cards span { color: var(--muted); font-size: .82rem; }
 .part-heading { display: grid; gap: 10px; padding-top: 16px; scroll-margin-top: 90px; }
 .part-heading h2 { font-size: clamp(1.6rem, 3.6vw, 2.2rem); }
 .project { scroll-margin-top: 90px; }

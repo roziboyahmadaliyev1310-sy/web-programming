@@ -302,12 +302,6 @@ export default function App() {
             then three Node.js projects: the server lab, the grade calculator practice challenge, and a server for my personal page.
             All the code is real and runs with <code>node</code>, and each part has a live demo you can try here.
           </p>
-          <ul className="jump-cards">
-            <li><a href="#exercise-1"><strong>Exercises 1–4</strong><span>fs, exports, listing files, .gitignore</span></a></li>
-            <li><a href="#node-lab"><strong>Node.js server lab</strong><span>http routes, JSON, dotenv, 404 and 500</span></a></li>
-            <li><a href="#grade-calculator"><strong>Grade calculator</strong><span>Practice challenge: averages, grades, grades.json</span></a></li>
-            <li><a href="#personal-server"><strong>Personal page server</strong><span>Serves my homepage with http and fs</span></a></li>
-          </ul>
         </section>
 
         <Exercise

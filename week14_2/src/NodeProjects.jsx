@@ -211,7 +211,7 @@ export default function NodeProjects() {
       <div className="part-heading" id="node-projects">
         <span className="badge">Node.js projects</span>
         <h2>Server lab, practice challenge and my page server</h2>
-        <p className="subtitle">These run with Node.js on a computer, so GitHub Pages can’t host them. Each one has its code on GitHub, the real output from when I ran it, and a demo you can try here. On my course homepage, each project’s card can also download it as a ZIP.</p>
+        <p className="subtitle">These run with Node.js on a computer, so GitHub Pages can’t host them. Each one has its code on GitHub, the real output from when I ran it, and a demo you can try here. To run one yourself, download the Week 14_2 folder from my course homepage (or clone the repo) and use the steps under each project.</p>
       </div>
 
       <Project
