@@ -13,6 +13,18 @@ Practice Exercises 1–4 on Node.js. Each exercise shows the question, the answe
 | 3 | List files in the current directory with their sizes | `node/ex3-list-files.js` | Choose a folder and get the same output as the script |
 | 4 | Why `node_modules` goes in `.gitignore` | — | Files and size of my `week14` folder with and without `node_modules` ignored |
 
+## Node.js projects
+
+The same page also shows three Node.js projects, each with its code, the output from when I ran it, a link to the code on GitHub and a live demo:
+
+| Section | Folder | Live demo on the page |
+| ------- | ------ | --------------------- |
+| [Node.js server lab](https://roziboyahmadaliyev1310-sy.github.io/web-programming/week14_2/dist/#node-lab) | [`week14_2/node-lab`](node-lab/) | Send requests to `/`, `/time`, `/data` and other paths (same routing rules as `server.js`) |
+| [Grade calculator (Practice Challenge)](https://roziboyahmadaliyev1310-sy.github.io/web-programming/week14_2/dist/#grade-calculator) | [`week14_2/grade-calculator`](grade-calculator/) | Edit `students.json` and get the grade table and `grades.json` |
+| [Personal page server](https://roziboyahmadaliyev1310-sy.github.io/web-programming/week14_2/dist/#personal-server) | [`server`](../server/) | The curl results for each kind of request |
+
+GitHub Pages cannot run Node.js, so the servers themselves run on your computer with `npm start` (see each folder's README).
+
 ## Run the Node scripts
 
 ```sh

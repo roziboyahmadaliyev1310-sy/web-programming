@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import ThemeToggle from './components/ThemeToggle.jsx';
+import NodeProjects from './NodeProjects.jsx';
 // The code blocks show the real scripts in node/, so the page and the files never disagree.
 import ex1Source from '../node/ex1-read-file.js?raw';
 import ex2Math from '../node/ex2/math-exports.js?raw';
@@ -9,6 +10,12 @@ import ex2Main from '../node/ex2/main.js?raw';
 import ex3Source from '../node/ex3-list-files.js?raw';
 
 const STUDENT = { name: 'Ruziboy Akhmadaliev', id: '202539434' };
+const NAV = [
+  ['#exercise-1', 'Exercises 1–4'],
+  ['#node-lab', 'Server lab'],
+  ['#grade-calculator', 'Grade calculator'],
+  ['#personal-server', 'Page server'],
+];
 
 function Code({ children, label }) {
   return (
@@ -259,6 +266,16 @@ function GitignoreDemo() {
 }
 
 export default function App() {
+  // React draws the page after the browser looks for #node-lab etc., so scroll to the anchor ourselves
+  // (links from my course homepage open a section directly).
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const jump = () => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+    jump();
+    // Web fonts can change the height of the sections above once they load, so jump again then.
+    document.fonts?.ready.then(jump);
+  }, []);
   return (
     <>
       <a className="skip-link" href="#main">Skip to main content</a>
@@ -269,7 +286,7 @@ export default function App() {
             <span>ID {STUDENT.id}</span>
           </div>
           <nav className="nav-pills" aria-label="Exercises">
-            {[1, 2, 3, 4].map(n => <a key={n} className="nav-pill" href={`#exercise-${n}`}>Exercise {n}</a>)}
+            {NAV.map(([href, label]) => <a key={href} className="nav-pill" href={href}>{label}</a>)}
           </nav>
           <a className="home-link" href="../../index.html">← Course home</a>
           <ThemeToggle />
@@ -281,10 +298,16 @@ export default function App() {
           <span className="badge">Week 14_2 · Practice Exercises</span>
           <h1>Node.js basics</h1>
           <p className="subtitle">
-            Four exercises on reading files, CommonJS modules, listing a folder and <code>.gitignore</code>.
-            Every script on this page is a real file in <code>week14_2/node/</code> that runs with <code>node</code>,
-            and each exercise has a live demo you can try in the browser.
+            Four practice exercises on reading files, CommonJS modules, listing a folder and <code>.gitignore</code>,
+            then three Node.js projects: the server lab, the grade calculator practice challenge, and a server for my personal page.
+            All the code is real and runs with <code>node</code>, and each part has a live demo you can try here.
           </p>
+          <ul className="jump-cards">
+            <li><a href="#exercise-1"><strong>Exercises 1–4</strong><span>fs, exports, listing files, .gitignore</span></a></li>
+            <li><a href="#node-lab"><strong>Node.js server lab</strong><span>http routes, JSON, dotenv, 404 and 500</span></a></li>
+            <li><a href="#grade-calculator"><strong>Grade calculator</strong><span>Practice challenge: averages, grades, grades.json</span></a></li>
+            <li><a href="#personal-server"><strong>Personal page server</strong><span>Serves my homepage with http and fs</span></a></li>
+          </ul>
         </section>
 
         <Exercise
@@ -381,6 +404,8 @@ npm install   # reads package.json and package-lock.json
         >
           <GitignoreDemo />
         </Exercise>
+
+        <NodeProjects />
       </main>
 
       <footer className="site-footer">

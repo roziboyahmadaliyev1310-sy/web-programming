@@ -9561,6 +9561,10 @@ var ue = [
 		label: "React"
 	},
 	{
+		id: "node",
+		label: "Node.js"
+	},
+	{
 		id: "project",
 		label: "Projects"
 	}
@@ -9702,8 +9706,32 @@ var ue = [
 		folder: "week14_2",
 		href: "week14_2/dist/index.html",
 		name: "Week 14_2 · Node.js Basics",
-		detail: "fs module, module.exports vs exports, listing files and .gitignore, with runnable scripts.",
-		topic: "javascript"
+		detail: "Exercises 1–4, the server lab, the grade calculator and my page server, with live demos.",
+		topic: "node"
+	},
+	{
+		folder: "week14_2/node-lab",
+		href: "week14_2/dist/index.html#node-lab",
+		name: "Node.js Server Lab",
+		detail: "http module routes (/, /time, /data), JSON, dotenv port, 404 and 500.",
+		topic: "node",
+		kicker: "Week 14_2 · Lab"
+	},
+	{
+		folder: "week14_2/grade-calculator",
+		href: "week14_2/dist/index.html#grade-calculator",
+		name: "Student Grade Calculator CLI",
+		detail: "Reads students.json, averages and grades, writes grades.json, prints a table.",
+		topic: "node",
+		kicker: "Week 14_2 · Practice Challenge"
+	},
+	{
+		folder: "server",
+		href: "week14_2/dist/index.html#personal-server",
+		name: "Personal Page Server",
+		detail: "Serves this homepage and every week with Node’s http and fs modules.",
+		topic: "node",
+		kicker: "Node.js · This site"
 	},
 	{
 		folder: "group project",
