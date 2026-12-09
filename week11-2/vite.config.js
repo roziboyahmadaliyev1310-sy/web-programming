@@ -9,6 +9,15 @@ export default defineConfig({
   plugins: [
     react(),
     {
+      // Add the shared decoration layer (repo root decoration.css) to the built page.
+      name: 'shared-decoration-stylesheet',
+      apply: 'build',
+      transformIndexHtml: {
+        order: 'post',
+        handler: html => html.replace('</head>', '  <link rel="stylesheet" href="../../decoration.css">\n</head>'),
+      },
+    },
+    {
       name: 'restore-shared-theme-stylesheet',
       apply: 'build',
       transformIndexHtml: {

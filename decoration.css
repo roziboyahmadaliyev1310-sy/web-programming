@@ -1,0 +1,80 @@
+/*
+  decoration.css: a shared decorative layer for the homepage and every week's main page.
+  It adds soft glowing shapes, a faint dot pattern and a leafy sprig in the corner behind
+  the content, plus a thin accent line at the top of the window. It never changes layout,
+  text or links, and it uses the same greens as the rest of the site in light and dark mode.
+*/
+
+:root {
+  --deco-accent: #16834B;
+  --deco-accent-2: #2BA36B;
+  --deco-blob: rgba(22, 131, 75, .15);
+  --deco-blob-2: rgba(43, 163, 107, .11);
+  --deco-dot: rgba(22, 131, 75, .13);
+  --deco-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M30 196C70 150 110 112 192 22' fill='none' stroke='%2316834B' stroke-opacity='.22' stroke-width='3' stroke-linecap='round'/%3E%3Cg fill='%2316834B' fill-opacity='.22'%3E%3Cpath d='M0 0C10-13 30-13 42 0C30 13 10 13 0 0Z' transform='translate(62 160) rotate(-115)'/%3E%3Cpath d='M0 0C10-13 30-13 42 0C30 13 10 13 0 0Z' transform='translate(70 152) rotate(-10)'/%3E%3Cpath d='M0 0C10-13 30-13 40 0C30 13 10 13 0 0Z' transform='translate(100 122) rotate(-120)'/%3E%3Cpath d='M0 0C10-13 30-13 40 0C30 13 10 13 0 0Z' transform='translate(108 114) rotate(-15)'/%3E%3Cpath d='M0 0C9-12 27-12 36 0C27 12 9 12 0 0Z' transform='translate(136 84) rotate(-125)'/%3E%3Cpath d='M0 0C9-12 27-12 36 0C27 12 9 12 0 0Z' transform='translate(144 76) rotate(-20)'/%3E%3Cpath d='M0 0C8-10 22-10 30 0C22 10 8 10 0 0Z' transform='translate(168 50) rotate(-130)'/%3E%3Cpath d='M0 0C8-10 22-10 30 0C22 10 8 10 0 0Z' transform='translate(174 44) rotate(-30)'/%3E%3C/g%3E%3C/svg%3E");
+  --deco-blob-size: 38rem;
+  --deco-dot-gap: 26px;
+}
+html[data-theme="dark"] {
+  --deco-accent: #6EE7A8;
+  --deco-accent-2: #34D399;
+  --deco-blob: rgba(110, 231, 168, .12);
+  --deco-blob-2: rgba(52, 211, 153, .09);
+  --deco-dot: rgba(240, 253, 244, .08);
+  --deco-leaf: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M30 196C70 150 110 112 192 22' fill='none' stroke='%236EE7A8' stroke-opacity='.18' stroke-width='3' stroke-linecap='round'/%3E%3Cg fill='%236EE7A8' fill-opacity='.18'%3E%3Cpath d='M0 0C10-13 30-13 42 0C30 13 10 13 0 0Z' transform='translate(62 160) rotate(-115)'/%3E%3Cpath d='M0 0C10-13 30-13 42 0C30 13 10 13 0 0Z' transform='translate(70 152) rotate(-10)'/%3E%3Cpath d='M0 0C10-13 30-13 40 0C30 13 10 13 0 0Z' transform='translate(100 122) rotate(-120)'/%3E%3Cpath d='M0 0C10-13 30-13 40 0C30 13 10 13 0 0Z' transform='translate(108 114) rotate(-15)'/%3E%3Cpath d='M0 0C9-12 27-12 36 0C27 12 9 12 0 0Z' transform='translate(136 84) rotate(-125)'/%3E%3Cpath d='M0 0C9-12 27-12 36 0C27 12 9 12 0 0Z' transform='translate(144 76) rotate(-20)'/%3E%3Cpath d='M0 0C8-10 22-10 30 0C22 10 8 10 0 0Z' transform='translate(168 50) rotate(-130)'/%3E%3Cpath d='M0 0C8-10 22-10 30 0C22 10 8 10 0 0Z' transform='translate(174 44) rotate(-30)'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* On small screens the content fills the width: smaller glow, no corner sprig. */
+@media (max-width: 900px) {
+  :root, html[data-theme="dark"] { --deco-leaf: none; --deco-blob-size: 22rem; --deco-dot-gap: 22px; }
+}
+
+/* Matching text selection and scrollbar colors. */
+::selection { background: color-mix(in srgb, var(--deco-accent) 28%, transparent); }
+html { scrollbar-color: color-mix(in srgb, var(--deco-accent) 55%, transparent) transparent; }
+
+/* Thin accent line across the very top of the window. */
+html::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 2147483000;
+  height: 3px;
+  background: linear-gradient(90deg, var(--deco-accent), var(--deco-accent-2) 45%, var(--deco-accent) 75%, var(--deco-accent-2));
+  pointer-events: none;
+}
+
+/* The decoration itself: sprig, two glows and the dot pattern, all pinned to the window. */
+body::before,
+html body main:not(#deco-no-id) {
+  background-image:
+    var(--deco-leaf),
+    radial-gradient(var(--deco-blob-size) var(--deco-blob-size) at 100% 0%, var(--deco-blob), transparent 70%),
+    radial-gradient(calc(var(--deco-blob-size) * .85) calc(var(--deco-blob-size) * .85) at 0% 100%, var(--deco-blob-2), transparent 70%),
+    radial-gradient(circle at 1px 1px, var(--deco-dot) 1px, transparent 1.5px) !important;
+  background-position: right -18px bottom -18px, 0 0, 0 0, 0 0 !important;
+  background-size: 260px 260px, auto, auto, var(--deco-dot-gap) var(--deco-dot-gap) !important;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* Behind everything on the page. The body becomes its own layer, so z-index: -1 puts the
+   decoration above the page background but below all of the content. */
+body { isolation: isolate; }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Many pages have a <main> that the shared theme paints with a solid color. The same
+   decoration is drawn on it too (see the selector above). Because it is pinned to the window,
+   it lines up exactly with the background, so a <main> that is the page color disappears
+   seamlessly, and a <main> that is a colored panel keeps its color with the pattern across it.
+   :not(#deco-no-id) makes this stronger than the theme's !important rules. */
+
+@media print {
+  html::before, body::before { display: none; }
+  html body main:not(#deco-no-id) { background-image: none !important; }
+}
